@@ -1,4 +1,6 @@
-Bản 42 coin có đủ **126/126 cặp đã được Scanner nhận diện pattern với điểm hình dạng từ 85% trở lên**. Tại mốc 16/12/2026 05:26:20 UTC, bộ quét nhận diện 118 mẫu tham khảo đang mở. Tám cặp còn lại dùng pattern đã xác nhận trong lịch sử, hiện đã đóng và có nhãn riêng. Snapshot không cần dùng nearest shape. Cả 126 lựa chọn trong snapshot đều có `reference_only=true`, không có dự báo hay quyền phát cảnh báo giao dịch. [Audit từng cặp](../demo-data/liquid/coverage.json) lưu đầy đủ kết quả.
+Tài liệu lưu trữ của bản V41/Top42 trước đây. Bản Qualified42 dùng tiêu chí cấu hình qua bộ lọc trong [QUALIFICATION-VI.md](QUALIFICATION-VI.md).
+
+Bản 42 coin có đủ **126/126 cặp đã được Scanner nhận diện pattern với điểm hình dạng từ 85% trở lên**. Tại mốc 16/12/2026 05:26:20 UTC, bộ quét nhận diện 118 mẫu tham khảo đang mở. Tám cặp còn lại dùng pattern đã xác nhận trong lịch sử, hiện đã đóng và có nhãn riêng. Snapshot không cần dùng nearest shape. Cả 126 lựa chọn trong snapshot đều có `reference_only=true`, không có dự báo hay quyền phát cảnh báo giao dịch. [Audit từng cặp](../demo-data/liquid/legacy-shape-coverage.json) lưu đầy đủ kết quả.
 
 Các số 56/168, 153/51.744, 129 occurrences sau activation và 53/56 forecast trong ảnh được dùng làm bối cảnh. Repo gốc bàn giao chỉ có baseline BTC và sáu thị trường NEAR/SOL, 1d đang tắt tìm pattern. Không có ledger và dữ liệu đúng thời điểm của bản production 42 coin × 4 khung để tái lập các số trong ảnh. Báo cáo dưới đây đối chiếu mã nguồn và dữ liệu có trong bản giao.
 

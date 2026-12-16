@@ -33,7 +33,8 @@ from directional_prediction import directional_outcome_prediction
 from path_integrity import contiguous_path_groups
 from horizon_forecast import HorizonService
 from occurrence_horizon_v40 import OccurrenceHorizonV40
-from expanding_pipeline import ExpandingPipeline as ValidatedPipeline
+from qualified_pipeline import QualifiedPipeline as ValidatedPipeline
+import qualified_catalog
 from pipeline import PatternPipeline
 import intraday
 
@@ -301,7 +302,7 @@ def fetch_history(tf, now_ms, start_ms, symbol="BTCUSDT"):
         pages = list(executor.map(page, ranges))
     by_time = {bar["time"]: bar for rows in pages for bar in parse_bars(rows, now_ms, tf)}
     bars = [by_time[key] for key in sorted(by_time)]
-    needs_full_window = (symbol, tf) in RESEARCH_MARKETS
+    needs_full_window = symbol == "BTCUSDT"
     if not bars or (needs_full_window and bars[0]["time"] > start_ms // 1000 + SECONDS[tf]) or bars[-1]["time"] + SECONDS[tf] <= now_ms // 1000:
         raise MarketUnavailable("Nguồn chưa trả đủ nến đến hiện tại.")
     if any(b["time"] - a["time"] != SECONDS[tf] for a, b in zip(bars, bars[1:])):
@@ -789,7 +790,12 @@ def _base_live_signals(tf, bars, symbol="BTCUSDT", include_paths=False):
 
 
 def live_signals(tf, bars, symbol="BTCUSDT", include_paths=False, adaptive=False, v41=False):
+    if symbol != "BTCUSDT":
+        include_paths = adaptive = v41 = False
     signals = _base_live_signals(tf, bars, symbol, include_paths)
+    signals = [s for s in signals if qualified_catalog.allowed_signal(symbol, tf, s)]
+    if symbol != "BTCUSDT":
+        return [{**s, "prediction": None, "forecast_status": "not_built_for_qualified_configuration"} for s in signals]
     if v41 and signals:
         # Keep the snapshot projection visible during cold start. Lock a live
         # occurrence horizon only after both historical source paths exist;
@@ -857,7 +863,7 @@ def pipeline_status(tf, now_ms, symbol="BTCUSDT"):
     return meta
 
 
-def run_pipeline(tf, symbol):
+def run_pipeline(tf, symbol, once=False):
     """Runs without an open browser; catches up every missing closed candle."""
     while not PIPELINE_STOP.is_set():
         try:
@@ -866,7 +872,25 @@ def run_pipeline(tf, symbol):
         except Exception as error:
             PIPELINES[symbol, tf].fail(str(error))
             print(f"Pipeline {symbol} {tf}: {safe_log(error)}", flush=True)
+        if once:
+            return
         PIPELINE_STOP.wait(3)
+
+
+def pipeline_scheduler(workers=2):
+    """Bound replay concurrency and update only after a new candle has closed."""
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while not PIPELINE_STOP.is_set():
+            try:
+                now = exchange_time() // 1000
+                pending = [(symbol, tf) for symbol, tf in sorted(RESEARCH_MARKETS)
+                    if PIPELINES[symbol, tf].snapshot()[1].get("last_available_at", 0) < now // SECONDS[tf] * SECONDS[tf]]
+                futures = [pool.submit(run_pipeline, tf, symbol, True) for symbol, tf in pending]
+                for future in futures:
+                    future.result()
+            except Exception as error:
+                print("Scheduler: " + safe_log(error), flush=True)
+            PIPELINE_STOP.wait(3)
 
 
 def live_choices(symbol):
@@ -935,12 +959,14 @@ class Handler(SimpleHTTPRequestHandler):
                 if symbol not in ASSETS:
                     raise ValueError("Coin chưa đăng ký trong assets.json.")
                 if route.path == "/api/coverage":
-                    return self.json_response(intraday.coverage_report(symbol, live_choices(symbol)))
-                choices = {}
-                if route.path in ("/api/market", "/api/patterns") and tf in (*PATTERN_TIMEFRAMES, "auto"):
-                    choices = live_choices(symbol)
-                    if tf == "auto":
-                        tf = "1h"
+                    return self.json_response(qualified_catalog.coverage(symbol))
+                if route.path == "/api/qualification":
+                    if tf not in PATTERN_TIMEFRAMES:
+                        raise ValueError("Cấu hình chỉ hỗ trợ 15m, 1h và 4h.")
+                    report = qualified_catalog.coverage(symbol)
+                    return self.json_response(report["frames"].get(tf) or report)
+                if tf == "auto":
+                    tf = "1h"
                 if tf not in SECONDS:
                     raise ValueError("Chỉ hỗ trợ 15m, 1h, 4h và 1d.")
                 if tf not in ASSET_FRAMES[symbol]:
@@ -950,7 +976,7 @@ class Handler(SimpleHTTPRequestHandler):
                 elif route.path == "/api/horizon":
                     data = HORIZON_SERVICE.report
                 elif route.path == "/api/market":
-                    data = intraday.present(live_market(tf, params, symbol), choices)
+                    data = qualified_catalog.decorate(live_market(tf, params, symbol))
                 elif route.path == "/api/tick":
                     data = live_tick(tf, symbol)
                 elif route.path == "/api/patterns":
@@ -960,7 +986,7 @@ class Handler(SimpleHTTPRequestHandler):
                             include_paths=view in {"v34", "v38", "v39", "v40"}, adaptive=view == "v38",
                             v41=view == "v40"), "server_time": now_ms, "source": "Binance Spot",
                             "pipeline": pipeline_status(tf, now_ms, symbol)}
-                    data = intraday.present(data, choices)
+                    data = qualified_catalog.decorate(data)
                 elif route.path == "/api/archive":
                     if symbol != "BTCUSDT" or tf not in ("15m","1h","4h"):
                         raise ValueError("Kho CSV cũ chỉ có BTC; NEAR dùng nguồn trực tiếp.")
@@ -1019,14 +1045,16 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--open", action="store_true")
+    parser.add_argument("--workers", type=int, default=2)
     args = parser.parse_args()
     address = f"http://{args.host}:{args.port}"
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     seed_market_cache()
     print(f"GFI Intelligence local demo: {address}", flush=True)
     print("Binance Spot live prices; background closed-candle pipelines scan two calendar months.", flush=True)
-    for symbol, tf in sorted(RESEARCH_MARKETS):
-        threading.Thread(target=run_pipeline, args=(tf, symbol), daemon=True, name=f"patterns-{symbol}-{tf}").start()
+    if not 1 <= args.workers <= 8:
+        parser.error("--workers must be between 1 and 8")
+    threading.Thread(target=pipeline_scheduler, args=(args.workers,), daemon=True, name="qualified-pattern-workers").start()
     print("Ready. Press Ctrl+C to stop.", flush=True)
     if args.open:
         threading.Timer(0.5, lambda: webbrowser.open(address)).start()

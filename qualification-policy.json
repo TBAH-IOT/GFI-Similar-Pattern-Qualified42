@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "coverage_target_per_market": 1,
+  "win_rate_gt": 0.55,
+  "fixed_round_trip_cost": 0.003,
+  "reward_risk": 1.0,
+  "horizon_bars": 48,
+  "similarity_thresholds": [0.85, 0.90, 0.95],
+  "risk_multipliers": [1.0, 0.75, 0.5, 1.25, 1.5],
+  "sample_ladder_by_timeframe": {
+    "15m": [100, 75, 50, 40, 30, 25],
+    "1h": [75, 50, 30, 25, 20, 15],
+    "4h": [50, 30, 20, 15, 12, 10]
+  },
+  "minimum_floor_by_timeframe": {"15m": 25, "1h": 15, "4h": 10},
+  "selection_order": ["keep_original_configuration_if_any_pass", "highest_sample_floor_with_a_pass", "prefer_risk_multiplier_1_and_similarity_0.85", "more_completed_samples", "higher_win_rate"],
+  "low_sample_caution": "Reduced sample counts were authorized by the user. These configurations are exploratory and have statistical_evidence_5pct=false.",
+  "holdout_reuse_caution": "Configuration and sample-floor selection use historical holdout outcomes. This is qualification under the stated gate, not independent confirmation of a trading edge. Forward evidence starts only after activation."
+}

@@ -33,7 +33,7 @@ def fetch(path, **params):
             time.sleep(attempt + 1)
 
 
-def refresh(count):
+def refresh(count,fixed_universe=False):
     tickers = fetch('/api/v3/ticker/24hr')
     exchange = fetch('/api/v3/exchangeInfo')
     excluded = {base for group in EXCLUSIONS.values() for base in group}
@@ -42,6 +42,12 @@ def refresh(count):
                and s['isSpotTradingAllowed'] and s['baseAsset'] not in excluded}
     top = sorted([t for t in tickers if t['symbol'] in symbols],
                  key=lambda t: (-float(t['quoteVolume']), t['symbol']))[:count]
+    if fixed_universe:
+        registered=json.loads((ROOT/'assets.json').read_text(encoding='utf-8'))['assets']
+        by_symbol={t['symbol']:t for t in tickers}
+        if any(s not in symbols or s not in by_symbol for s in registered):
+            raise ValueError('An existing market is currently unavailable')
+        top=[by_symbol[s] for s in registered]
     if len(top) != count:
         raise ValueError('Not enough eligible markets')
     as_of = min(t['closeTime'] for t in top)
@@ -97,7 +103,8 @@ def refresh(count):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--count',type=int,default=42)
+    parser.add_argument('--fixed-universe',action='store_true')
     args = parser.parse_args()
     if args.count < 3:
         parser.error('--count must be at least 3')
-    refresh(args.count)
+    refresh(args.count,args.fixed_universe)

@@ -227,6 +227,7 @@
     clearTimeout(patternRefreshTimer);
     setProviderStatus("connecting");
     setLoading(true);
+    $("qualified-configurations").hidden = true;
     try {
       const query = new URLSearchParams({ symbol:state.symbol, tf: state.tf, view: forecastApiView });
       const data = await fetchJSON("/api/market?" + query);
@@ -877,28 +878,21 @@
   }
 
   function renderPipeline() {
-    const coverage = state.data?.coverage;
+    window.GFIQualifiedConfigurations.render(state.data, state.symbol, state.tf);
     document.querySelectorAll("[data-frame]").forEach(button => {
-      const item = state.data?.coverage_by_timeframe?.[button.dataset.frame];
-      button.classList.toggle("has-pattern", Boolean(item?.id));
-      button.classList.toggle("nearest-pattern", item?.kind === "nearest_shape");
-      button.classList.toggle("historical-pattern", item?.kind === "historical_reference");
-      button.title = item?.id ? (item.kind === "nearest_shape" ? "Mẫu gần nhất · chưa xác nhận" :
-        item.kind === "historical_reference" ? "Pattern lịch sử · đã đóng" :
-        item.reference_only ? "Pattern tham khảo đang mở" : "Pattern đang mở") : "";
+      const item = state.data?.qualification_by_timeframe?.[button.dataset.frame];
+      button.classList.toggle("has-pattern", Boolean(item?.qualified_configs));
+      button.title = item ? item.qualified_configs + " cấu hình qua bộ lọc" : "";
     });
     const meta = state.data?.pipeline;
     if (!meta) return;
     const ready = meta.status === "live";
-    const labels = {snapshot:"Dữ liệu pattern đã quét · Demo snapshot",awaiting_validation:"Đang chờ kiểm định mô hình",no_qualified_patterns:`Chưa có pattern đạt >55% và đủ ${meta.minimum_samples??100} mẫu kiểm định`,backfilling:"Đang quét 2 tháng",catching_up:"Đang xét nến mới",error:"Quét bị gián đoạn",stale:"Đang nối lại bộ quét",live:"Đã quét đủ 2 tháng",disabled:"Pattern search 1D đang tạm dừng"};
+    const labels = {snapshot:"Dữ liệu pattern đã quét · Demo snapshot",awaiting_validation:"Đang chờ worker nạp cấu hình",no_qualified_patterns:`Gate live chưa có cấu hình đạt >55% và đủ ${meta.minimum_samples??100} mẫu kiểm định`,backfilling:"Đang dựng thống kê lịch sử",catching_up:"Đang xét nến mới",error:"Quét bị gián đoạn",stale:"Đang nối lại bộ quét",live:"Bộ quét đã đồng bộ",disabled:"Pattern search 1D đang tạm dừng"};
     $("pipeline-status").dataset.status = meta.status;
     if (meta.status === "snapshot" && !meta.expected_bars) {
-      const count = Object.values(state.data.coverage_by_timeframe || {}).filter(r=>r.id).length;
-      $("pipeline-status").textContent = "Snapshot · " + count + "/3 khung có mẫu · " +
-        (coverage?.kind === "nearest_shape" ? "Mẫu gần nhất, chưa xác nhận" :
-         coverage?.kind === "historical_reference" ? "Pattern lịch sử đã đóng" :
-         coverage?.id ? "Pattern tham khảo đang mở" : "Chưa đủ dữ liệu");
-      $("pipeline-status").title = "Đối chiếu hình dạng theo nến đã đóng";
+      const count = Object.values(state.data.qualification_by_timeframe || {}).filter(r=>r.qualified_configs).length;
+      $("pipeline-status").textContent = "Snapshot · " + count + "/3 khung có cấu hình qua bộ lọc";
+      $("pipeline-status").title = "Cấu hình được phép dùng độc lập với việc đang có pattern xuất hiện";
       return;
     }
     const cachedNote = state.data.signals.some(signal=>signal.bootstrap_snapshot) ? ' · Hiển thị lịch sử đã quét trong lúc đồng bộ thống kê' : '';
@@ -1026,6 +1020,9 @@
       state.data.pipeline = result.pipeline;
       state.data.coverage = result.coverage;
       state.data.coverage_by_timeframe = result.coverage_by_timeframe;
+      state.data.qualification = result.qualification;
+      state.data.qualification_by_timeframe = result.qualification_by_timeframe;
+      state.data.qualification_as_of = result.qualification_as_of;
       // A server reconnect may briefly return an empty bootstrap snapshot.
       // Keep the reader's selection until a complete scan is authoritative.
       if (["live","no_qualified_patterns","awaiting_validation"].includes(result.pipeline?.status) || result.signals.length) {

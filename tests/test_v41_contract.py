@@ -30,7 +30,7 @@ with patch.object(server, "live_bars", return_value=(bars, 200000, 100000)), \
     server.live_market("1h", {"view": ["v33"]}, "BTCUSDT")
     assert calls[-1] == ("1h", "BTCUSDT", False, False, False)
 
-signal = {"prediction": {"up_representative": {"candles": [{}]},
+signal = {"name":"Diamond_Top","method":"Pivot Window","similarity":99,"prediction": {"up_representative": {"candles": [{}]},
                          "down_representative": {"candles": [{}]}}}
 with patch.object(server, "_base_live_signals", return_value=[signal]), \
      patch.object(server.V41_OCCURRENCE_HORIZON, "observe") as observe, \

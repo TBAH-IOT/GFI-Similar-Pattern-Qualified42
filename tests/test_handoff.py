@@ -59,8 +59,10 @@ for symbol in ['BTCUSDT','NEARUSDT','SOLUSDT']:
     with patch.dict(server.PIPELINES,{(symbol,'1h'):worker}):
         server.SIGNAL_RESPONSE_CACHE.clear()
         signals=server.live_signals('1h',data['candles'],symbol,True)
-        assert signals and all(s['bootstrap_snapshot'] and not s['actionable'] for s in signals)
-        assert all(s['statistics_as_of']==data['snapshot_as_of'] for s in signals)
+        assert not signals, 'Qualified-only API must not resurrect bootstrap reference occurrences'
+        cached=server.bootstrap_signals(symbol,'1h')
+        assert cached and all(s['bootstrap_snapshot'] and not s['actionable'] for s in cached)
+        assert all(s['statistics_as_of']==data['snapshot_as_of'] for s in cached)
         worker.status='live'
         assert not server.live_signals('1h',data['candles'],symbol,True),'No stale cache may resurrect a pattern after a ready worker rejects it'
 

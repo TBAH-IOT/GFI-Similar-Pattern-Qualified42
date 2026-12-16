@@ -1,44 +1,76 @@
 {
-  "build": "GFI-Similar-Pattern-42x3-2026-12-16",
-  "prepared_date": "2026-12-16",
+  "build": "GFI-Similar-Pattern-Qualified42",
+  "validated_at_utc": "2026-12-16T12:32:44.924616+00:00",
   "environment": {
     "python": "3.12.16",
     "numpy": "2.2.6",
+    "pandas": "2.3.3",
     "platform": "Windows-11-10.0.26300-SP0"
   },
   "model_hash": "48e858ca31f558bc68c9849894f281affa04db77f7f1ff07d6b0803291c1f6a8",
-  "snapshot": {
-    "as_of_utc": "2026-12-16T05:26:20.729000+00:00",
+  "qualification": {
+    "definition": "A coin/timeframe is covered only if at least one configuration is admitted by the gate. Occurrences and shape references are not counted.",
+    "research_as_of_ms": 1797401253591,
+    "activated_at": 1797423554408,
     "coins": 42,
     "expected_pairs": 126,
-    "covered_pairs": 126,
-    "detected_pairs": 126,
-    "active_pairs": 118,
-    "historical_reference": 8,
-    "nearest_shape": 0
+    "passed_pairs": 126,
+    "newly_evaluated_groups": 123,
+    "frozen_btc_groups": 3,
+    "qualified_configurations": 211,
+    "low_sample_groups": 105,
+    "groups_below_previous_floor": 46,
+    "nonpositive_mean_net_configurations": 55,
+    "by_timeframe": {
+      "15m": {
+        "expected": 42,
+        "passed": 42,
+        "configurations": 68,
+        "low_sample_groups": 32
+      },
+      "1h": {
+        "expected": 42,
+        "passed": 42,
+        "configurations": 73,
+        "low_sample_groups": 35
+      },
+      "4h": {
+        "expected": 42,
+        "passed": 42,
+        "configurations": 70,
+        "low_sample_groups": 38
+      }
+    }
   },
   "checks_passed": [
-    "tests/test_intraday.py: 126 independent selections and both HTTP APIs across all 42 coins",
-    "tests/test_lifecycle_parity.py: 47 outcome, detector and gate checks",
-    "tests/test_handoff.py: original 279 occurrences and registry identity",
+    "tests/test_qualification.py: all 126 groups, sample and gate guards, exact historical replay N/wins for expanded configurations, both HTTP APIs",
+    "tests/test_canonical_model.py: canonical catalog identity, one-ULP probes and tamper rejection",
+    "tests/test_lifecycle_parity.py: 164 lifecycle, detector and admission-boundary checks",
+    "tests/test_handoff.py: preserved 279 archived occurrences and baseline identity",
     "tests/test_v41_contract.py",
     "tests/test_occurrence_identity.py",
+    "tests/test_intraday.py: archived shape helpers remain excluded from qualification",
+    "node tests/test_qualified_configurations.cjs",
     "node tests/test_adapter.cjs",
     "node tests/test_forecast_native.cjs",
     "node tests/test_live_feed.cjs",
     "node tests/test_pattern_presentation.cjs",
     "node tools/test_arrow_forecast.cjs",
     "node --check static/app.js",
-    "tools/audit_coverage.py --check",
-    "tools/preflight.py --runtime",
-    "tools/verify_bundle.py",
-    "Browser: BTC 15m/1h/4h and ARK historical states, coin switches preserve timeframe"
+    "Real Binance HYPEUSDT 4h: closed-bar update and approved live configurations replayed, 1 model, 10 emitted occurrences, no unvalidated forecast",
+    "Browser: HYPE 15m/1h/4h catalog, ETH 15m negative net shown in red, timeframe preserved across coin changes, no console errors",
+    "tools/audit_qualification.py --check: 126/126, 211 admitted configurations including 15 frozen BTC baseline configurations",
+    "tools/preflight.py --runtime: all 123 non-BTC pipelines loaded, protected sources and frozen histories verified",
+    "tools/verify_bundle.py: all 594 packaged files matched SHA-256"
   ],
   "limits": [
-    "118 open references, 8 closed historical references at snapshot time. No guarantee of 126 simultaneous open patterns.",
-    "No OOS qualification or forecast validation for the 39 added coins.",
-    "Production statistics shown in user screenshots were not reproduced against that deployment.",
-    "Docker, production load and deployment infrastructure were not tested."
+    "123 groups newly researched, 3 BTC groups retain the frozen original baseline and are not a fresh OOS evaluation.",
+    "Historical configuration and sample-floor selection reused observed holdout results. This is exploratory admission, without independent or forward confirmation of an edge.",
+    "105 groups have a low-sample label; 46 are below the prior minimum floors. Absolute floors are 25/15/10 samples for 15m/1h/4h.",
+    "55 admitted configurations have nonpositive mean net return after the assumed 0.3% round-trip fee. Positive net is not an admission criterion in the original gate.",
+    "Static configuration coverage does not guarantee a currently open occurrence or continued live-gate qualification.",
+    "New parameter forecasts are not validated and return prediction=null. Old V41 non-BTC forecast libraries are archival.",
+    "Docker, production load and company deployment/integration infrastructure have not been tested."
   ],
   "original_v41_validation": {
     "build": "GFI-Similar-Pattern-V41-GitHub-2026-11-22",

@@ -1,6 +1,254 @@
 {
-  "symbols": ["NEARUSDT", "SOLUSDT"],
-  "research_timeframes_by_symbol": {"NEARUSDT": ["4h","1h","15m"], "SOLUSDT": ["4h","1h","15m"]},
+  "symbols": [
+    "ETHUSDT",
+    "SOLUSDT",
+    "ZECUSDT",
+    "XRPUSDT",
+    "BNBUSDT",
+    "NEARUSDT",
+    "EDENUSDT",
+    "STRKUSDT",
+    "HYPEUSDT",
+    "DOGEUSDT",
+    "ENAUSDT",
+    "TRXUSDT",
+    "PEPEUSDT",
+    "LTCUSDT",
+    "UNIUSDT",
+    "TAOUSDT",
+    "ARKUSDT",
+    "LINKUSDT",
+    "SUIUSDT",
+    "ADAUSDT",
+    "TRUMPUSDT",
+    "FRAXUSDT",
+    "WLDUSDT",
+    "PUMPUSDT",
+    "CFGUSDT",
+    "AAVEUSDT",
+    "ALGOUSDT",
+    "INITUSDT",
+    "ASTERUSDT",
+    "BANKUSDT",
+    "MIRAUSDT",
+    "MEMEUSDT",
+    "AVAXUSDT",
+    "ARBUSDT",
+    "OPGUSDT",
+    "ATUSDT",
+    "XPLUSDT",
+    "LUMIAUSDT",
+    "QNTUSDT",
+    "INJUSDT",
+    "XLMUSDT"
+  ],
+  "research_timeframes_by_symbol": {
+    "ETHUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "SOLUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "ZECUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "XRPUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "BNBUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "NEARUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "EDENUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "STRKUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "HYPEUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "DOGEUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "ENAUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "TRXUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "PEPEUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "LTCUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "UNIUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "TAOUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "ARKUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "LINKUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "SUIUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "ADAUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "TRUMPUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "FRAXUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "WLDUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "PUMPUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "CFGUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "AAVEUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "ALGOUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "INITUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "ASTERUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "BANKUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "MIRAUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "MEMEUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "AVAXUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "ARBUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "OPGUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "ATUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "XPLUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "LUMIAUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "QNTUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "INJUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ],
+    "XLMUSDT": [
+      "4h",
+      "1h",
+      "15m"
+    ]
+  },
   "sample_policy_mode": "fixed",
   "split_policy_id": "chronological-calibration20-test80-v1",
   "split_overrides": {},
@@ -14,12 +262,28 @@
     "4h": 50,
     "1d": 30
   },
-  "coverage_target_per_market": 2,
+  "coverage_target_per_market": 1,
   "sample_ladder_by_timeframe": {
-    "15m": [100, 75, 50],
-    "1h": [75, 50, 30],
-    "4h": [50, 30, 20],
-    "1d": [30, 20, 15]
+    "15m": [
+      100,
+      75,
+      50
+    ],
+    "1h": [
+      75,
+      50,
+      30
+    ],
+    "4h": [
+      50,
+      30,
+      20
+    ],
+    "1d": [
+      30,
+      20,
+      15
+    ]
   },
   "activation_win_rate_gt": 0.55,
   "deactivate_win_rate_lt": 0.55,

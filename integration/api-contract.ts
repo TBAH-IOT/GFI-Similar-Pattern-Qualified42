@@ -27,6 +27,9 @@ export interface IntradayCoverage {
   detected:boolean; active:boolean; reference_only:boolean; name?:string; similarity?:number; available_at?:number;
 }
 export interface MarketResponse {
+  qualification:QualificationFrame|null;
+  qualification_by_timeframe:Record<Exclude<Timeframe,'1d'>,QualificationFrame>;
+  qualification_as_of:number;
   coverage?:IntradayCoverage;
   coverage_by_timeframe?:Record<Exclude<Timeframe, '1d'>, IntradayCoverage>;
   symbol:string;timeframe:Timeframe;mode:'live'|'snapshot';source:'Binance Spot';
@@ -35,8 +38,19 @@ export interface MarketResponse {
   snapshot_as_of?:number;
 }
 export interface CoverageResponse {
-  symbol:string; expected_pairs:3; covered_pairs:number; detected_pairs:number; active_pairs:number;
-  frames:Record<Exclude<Timeframe, '1d'>, IntradayCoverage>;
+  symbol:string; expected_pairs:3; qualified_pairs:number; as_of_ms:number; activated_at:number;
+  frames:Record<Exclude<Timeframe,'1d'>,QualificationFrame>;
+}
+export interface QualifiedConfiguration {
+  config_id:string;name:string;display_name?:string;method:string;threshold:number;
+  risk_multiplier:number;validation_samples:number|null;minimum_samples:number|null;
+  win_rate:number;low_sample:boolean;source:'frozen_btc'|'historical_oos_exploratory';
+  mean_net_return:number|null;detector_profile?:string;statistical_evidence_5pct:false;
+}
+export interface QualificationFrame {
+  symbol:string;timeframe:Exclude<Timeframe,'1d'>;
+  status:'qualified'|'not_qualified'|'frozen_baseline';
+  qualified_configs:number;low_sample_configs:number;configs:QualifiedConfiguration[];
 }
 // Seconds: Candle.time, signal timestamps, source_time. Milliseconds:
 // server_time, updated_at, statistics_as_of, snapshot_as_of.

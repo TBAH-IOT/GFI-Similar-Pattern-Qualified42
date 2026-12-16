@@ -1,4 +1,4 @@
-"""Offline snapshot server for the pre-scanned V41 handoff demo."""
+"""Offline snapshot server with the Qualified42 configuration catalog."""
 import argparse
 import copy
 from functools import lru_cache
@@ -13,6 +13,7 @@ import webbrowser
 from occurrence_horizon import OccurrenceHorizonService
 from occurrence_horizon_v40 import OccurrenceHorizonV40
 import intraday
+import qualified_catalog
 
 ROOT=Path(__file__).resolve().parent
 V39_HORIZON = OccurrenceHorizonService(ROOT)
@@ -83,7 +84,8 @@ def view_dataset(symbol, tf, view):
         service = V40_HORIZON if view == 'v40' else V39_HORIZON
         service.observe(symbol, tf, data.get('candles', []))
         data['signals'] = [service.extend(signal, symbol, tf) for signal in data.get('signals', [])]
-    return intraday.present(data, snapshot_choices(symbol)) if tf in intraday.FRAMES else data
+    data['signals'] = [{**s,'actionable':False} for s in data['signals'] if qualified_catalog.allowed_signal(symbol, tf, s)]
+    return qualified_catalog.decorate(data)
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT/'static'),**kwargs)
@@ -118,14 +120,19 @@ class Handler(SimpleHTTPRequestHandler):
                 params=parse_qs(route.query);symbol=params.get('symbol',['BTCUSDT'])[0].upper();tf=params.get('tf',['1h'])[0]
                 if symbol not in catalog['assets']: raise ValueError('Coin không hợp lệ.')
                 if route.path == '/api/coverage':
-                    return self.json_response(intraday.coverage_report(symbol, snapshot_choices(symbol)))
+                    return self.json_response(qualified_catalog.coverage(symbol))
+                if route.path == '/api/qualification':
+                    if tf not in intraday.FRAMES:
+                        raise ValueError('Cấu hình chỉ hỗ trợ 15m, 1h và 4h.')
+                    report=qualified_catalog.coverage(symbol)
+                    return self.json_response(report['frames'].get(tf) or report)
                 if tf == 'auto' and route.path in ('/api/market', '/api/patterns'):
-                    tf = (snapshot_choice(symbol) or {}).get('tf', '1h')
+                    tf = '1h'
                 if tf not in [*intraday.FRAMES,'1d']: raise ValueError('Khung không hợp lệ.')
                 view=params.get('view',['v39'])[0]
                 data=view_dataset(symbol,tf,view)
                 if route.path=='/api/market': result=data
-                elif route.path=='/api/patterns': result={key:data[key] for key in ['symbol','timeframe','signals','server_time','source','pipeline','mode','coverage','coverage_by_timeframe'] if key in data}
+                elif route.path=='/api/patterns': result={key:data[key] for key in ['symbol','timeframe','signals','server_time','source','pipeline','mode','qualification','qualification_by_timeframe','qualification_as_of'] if key in data}
                 elif route.path=='/api/tick': result={**{key:data[key] for key in ['symbol','timeframe','last','change_24h','high_24h','low_24h','volume_24h','updated_at','source','mode']},'candles':data['candles'][-3:]}
                 else: self.send_error(404);return
             self.json_response(result)
@@ -144,7 +151,7 @@ if __name__=='__main__':
     address=f'http://{args.host}:{args.port}'
     httpd=ThreadingHTTPServer((args.host,args.port),Handler)
     print(f'GFI pre-scanned snapshot demo: {address}',flush=True)
-    print('Offline snapshot with intraday shape selection. No live feed or OOS replay.',flush=True)
+    print('Offline snapshot with the Qualified42 configuration catalog. Prices and occurrences are frozen.',flush=True)
     if args.open: threading.Timer(.3,lambda:webbrowser.open(address)).start()
     try: httpd.serve_forever()
     except KeyboardInterrupt: pass

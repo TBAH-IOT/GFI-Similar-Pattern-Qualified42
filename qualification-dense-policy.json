@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "risk_multipliers": [1.0, 0.75, 0.5, 0.25, 1.25, 1.5],
+  "detector_profiles": {
+    "dense": {"pivot_radius": 1, "ema_span": 3, "ema_peak_radius": 1, "zigzag_reversal_pct": 0.0025},
+    "dense_smoothed": {"pivot_radius": 2, "ema_span": 5, "ema_peak_radius": 1, "zigzag_reversal_pct": 0.005}
+  },
+  "inherited_gate": "Similarity at least 0.85, win rate strictly above 0.55, horizon 48 closed bars, symmetric 1:1 targets, unchanged costs and minimum floors 25/15/10.",
+  "caution": "Additional research using previously examined holdout data. Overlapping detections are not independent observations."
+}

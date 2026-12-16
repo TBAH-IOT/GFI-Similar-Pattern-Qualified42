@@ -1,3 +1,5 @@
+Tài liệu lưu trữ của bản V41/Top42 trước đây. Bản Qualified42 dùng tiêu chí cấu hình qua bộ lọc trong [QUALIFICATION-VI.md](QUALIFICATION-VI.md).
+
 # Mở rộng coin và vận hành model
 
 ## Thêm coin
