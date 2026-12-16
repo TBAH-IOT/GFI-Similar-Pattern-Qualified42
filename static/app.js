@@ -218,7 +218,7 @@
     return data;
   }
 
-  async function loadMarket({ preserve = false, keepViewport = false, auto = false } = {}) {
+  async function loadMarket({ preserve = false, keepViewport = false } = {}) {
     exitSpotlightFocus(false);
     const request = ++state.request;
     const savedRange = keepViewport ? chart.timeScale().getVisibleRange() : null;
@@ -228,11 +228,10 @@
     setProviderStatus("connecting");
     setLoading(true);
     try {
-      const query = new URLSearchParams({ symbol:state.symbol, tf: auto ? "auto" : state.tf, view: forecastApiView });
+      const query = new URLSearchParams({ symbol:state.symbol, tf: state.tf, view: forecastApiView });
       const data = await fetchJSON("/api/market?" + query);
       if (request !== state.request) return;
       if (!["live","snapshot"].includes(data.mode) || data.source !== "Binance Spot") throw new Error("Nguồn giá chưa sẵn sàng. Vui lòng khởi động lại demo.");
-      if (auto && data.symbol === state.symbol && patternTimeframes.has(data.timeframe)) state.tf = data.timeframe;
       if (data.symbol!==state.symbol || data.timeframe!==state.tf) throw new Error("Nguồn trả về sai coin hoặc khung nến.");
       data.signals=patternPresentation.timeline(data.signals).items.reverse();
       if (preserve && state.data?.symbol===data.symbol && state.data?.timeframe === data.timeframe && ["backfilling","catching_up"].includes(data.pipeline?.status) && !data.signals.length) data.signals = state.data.signals;
@@ -865,7 +864,8 @@
     $("pattern-latest").disabled = view.main?.id === view.latest?.id;
     if (!signal) return;
     $("pattern-current-name").textContent = patternName(signal);
-    $("pattern-current-status").textContent = signal.coverage_kind === "nearest_shape" ? "Mẫu gần nhất" :
+    $("pattern-current-status").textContent = signal.coverage_kind === "historical_reference" ? "Lịch sử · đã đóng" :
+      signal.coverage_kind === "nearest_shape" ? "Mẫu gần nhất" :
       signal.reference_only ? "Tham khảo" : isLiveSignal(signal) ? "Đang mở" : "Lịch sử";
     $("pattern-current-status").classList.toggle("is-open", isLiveSignal(signal));
     $("pattern-current-time").textContent = dateTime(signal.available_at) + " UTC · " + signal.similarity.toFixed(1) + "% khớp";
@@ -879,20 +879,25 @@
   function renderPipeline() {
     const coverage = state.data?.coverage;
     document.querySelectorAll("[data-frame]").forEach(button => {
-      const selected = coverage?.timeframe === button.dataset.frame;
-      button.classList.toggle("has-pattern", selected);
-      button.title = selected ? (coverage.reference_only ? "Pattern tham khảo" : "Pattern đang mở") : "";
+      const item = state.data?.coverage_by_timeframe?.[button.dataset.frame];
+      button.classList.toggle("has-pattern", Boolean(item?.id));
+      button.classList.toggle("nearest-pattern", item?.kind === "nearest_shape");
+      button.classList.toggle("historical-pattern", item?.kind === "historical_reference");
+      button.title = item?.id ? (item.kind === "nearest_shape" ? "Mẫu gần nhất · chưa xác nhận" :
+        item.kind === "historical_reference" ? "Pattern lịch sử · đã đóng" :
+        item.reference_only ? "Pattern tham khảo đang mở" : "Pattern đang mở") : "";
     });
-    const jump = $("coverage-jump");
-    jump.hidden = !coverage?.timeframe || state.tf === coverage.timeframe;
-    if (!jump.hidden) jump.textContent = (coverage.active ? "Pattern " : "Mẫu gần nhất ") + coverage.timeframe + " ↗";
     const meta = state.data?.pipeline;
     if (!meta) return;
     const ready = meta.status === "live";
     const labels = {snapshot:"Dữ liệu pattern đã quét · Demo snapshot",awaiting_validation:"Đang chờ kiểm định mô hình",no_qualified_patterns:`Chưa có pattern đạt >55% và đủ ${meta.minimum_samples??100} mẫu kiểm định`,backfilling:"Đang quét 2 tháng",catching_up:"Đang xét nến mới",error:"Quét bị gián đoạn",stale:"Đang nối lại bộ quét",live:"Đã quét đủ 2 tháng",disabled:"Pattern search 1D đang tạm dừng"};
     $("pipeline-status").dataset.status = meta.status;
     if (meta.status === "snapshot" && !meta.expected_bars) {
-      $("pipeline-status").textContent = "Snapshot · " + (coverage?.timeframe ? "Mẫu tham khảo ở " + coverage.timeframe : "Chưa đủ dữ liệu");
+      const count = Object.values(state.data.coverage_by_timeframe || {}).filter(r=>r.id).length;
+      $("pipeline-status").textContent = "Snapshot · " + count + "/3 khung có mẫu · " +
+        (coverage?.kind === "nearest_shape" ? "Mẫu gần nhất, chưa xác nhận" :
+         coverage?.kind === "historical_reference" ? "Pattern lịch sử đã đóng" :
+         coverage?.id ? "Pattern tham khảo đang mở" : "Chưa đủ dữ liệu");
       $("pipeline-status").title = "Đối chiếu hình dạng theo nến đã đóng";
       return;
     }
@@ -1020,6 +1025,7 @@
       result.signals=patternPresentation.timeline(result.signals).items.reverse();
       state.data.pipeline = result.pipeline;
       state.data.coverage = result.coverage;
+      state.data.coverage_by_timeframe = result.coverage_by_timeframe;
       // A server reconnect may briefly return an empty bootstrap snapshot.
       // Keep the reader's selection until a complete scan is authoritative.
       if (["live","no_qualified_patterns","awaiting_validation"].includes(result.pipeline?.status) || result.signals.length) {
@@ -1067,14 +1073,16 @@
     $("notification-name").textContent = patternName(latest);
     $("notification-direction").textContent = latest.coverage_kind ? "Đối chiếu hình dạng" : latest.direction === "LONG" ? "Hướng tăng · LONG" : "Hướng giảm · SHORT";
     $("notification-direction").className = "notification-direction " + (latest.coverage_kind ? "" : latest.direction === "LONG" ? "positive" : "negative");
-    $("notification-pattern-status").textContent = latest.reference_only ? "Chỉ tham khảo · không kích hoạt" : isLiveSignal(latest) ? "Đang mở" : `${latest.backfilled?"Lịch sử dựng lại":"Lịch sử"} · ${statusName[latest.status]}`;
+    $("notification-pattern-status").textContent = latest.coverage_kind === "historical_reference" ? "Pattern lịch sử · đã đóng · chỉ tham khảo" :
+      latest.reference_only ? "Chỉ tham khảo · không kích hoạt" : isLiveSignal(latest) ? "Đang mở" : `${latest.backfilled?"Lịch sử dựng lại":"Lịch sử"} · ${statusName[latest.status]}`;
     $("notification-match-label").textContent = "Độ khớp hình dạng";
     const similarity = Number(latest.similarity);
     $("notification-similarity").textContent = Number.isFinite(similarity) ? `${similarity.toFixed(1)}%` : "—";
     const prediction=latest.prediction;
     $("notification-up-probability").textContent = prediction ? `${(Number(prediction.up_probability || 0) * 100).toFixed(0)}%` : "—";
     $("notification-down-probability").textContent = prediction ? `${(Number(prediction.down_probability || 0) * 100).toFixed(0)}%` : "—";
-    $("notification-evidence-note").textContent = latest.coverage_kind === "nearest_shape" ? "Đường giá gần nhất với mẫu trong thư viện. Bộ quét chưa xác nhận pattern đang mở." :
+    $("notification-evidence-note").textContent = latest.coverage_kind === "historical_reference" ? "Mẫu đã được nhận diện trên nến đóng, hiện đã hết hạn hoặc chạm biên." :
+      latest.coverage_kind === "nearest_shape" ? "Đường giá gần nhất với mẫu trong thư viện. Bộ quét chưa xác nhận pattern đang mở." :
       latest.reference_only ? "Mẫu tham khảo theo nến đóng. Độ khớp hình dạng không phải tỷ lệ thắng." : latest.accuracy_source==="frozen_btc"?"BTC sử dụng cấu hình chuẩn đã cố định, không được chọn lại.":`Đã quan sát từ ${dateTime(latest.accuracy_anchor)} UTC · ${latest.validation_samples || "—"} trường hợp đã kết thúc.`;
     $("notification-accuracy-note").textContent=prediction?`Xác suất tăng/giảm từ ${prediction.sample_count} trường hợp đã kết thúc; giá đích trên chart là mức TP/SL đối xứng 1:1 của setup hiện tại. Đây là thống kê lịch sử, không phải cam kết giá.`:"Chưa đủ trường hợp lịch sử để tính hai xác suất tăng/giảm.";
   }
@@ -1105,10 +1113,6 @@
     closeNotification();
     await loadMarket();
   }));
-  $("coverage-jump").addEventListener("click", () => {
-    const frame = state.data?.coverage?.timeframe;
-    if (patternTimeframes.has(frame)) document.querySelector('[data-frame="' + frame + '"]').click();
-  });
   $("ema-toggle").addEventListener("click", () => { state.ema = !state.ema; $("ema-toggle").setAttribute("aria-pressed", state.ema); emaSeries.applyOptions({ visible: state.ema }); });
   $("forecast-line-toggle").addEventListener("click", () => { forecastLineVisible = !forecastLineVisible; updateForecastLayerVisibility(); });
   $("forecast-candle-toggle").addEventListener("click", () => { if (spotlightForecastMode) return; forecastCandleVisible = !forecastCandleVisible; updateForecastLayerVisibility(); });
@@ -1186,7 +1190,7 @@
     $("search-result").hidden=true; $("coin-query").value="";
     if (symbol===state.symbol) return;
     state.symbol=symbol; state.limit=4; state.selected=null; state.followedPatternId=null; state.selectionPinned=false; state.data=null;
-    closeNotification(); renderAssetIdentity(); await loadMarket({auto:true});
+    closeNotification(); renderAssetIdentity(); await loadMarket();
   }
   const searchCoin = () => {
     const q=$("coin-query").value.trim().toLowerCase();
@@ -1224,7 +1228,7 @@
     const start = () => {
       state.symbol=symbol;
       renderAssetIdentity();
-      loadMarket({auto:!explicit});
+      loadMarket();
     };
     const builtin = supportedTickers.some(t => t + "USDT" === symbol);
     if (builtin) start();

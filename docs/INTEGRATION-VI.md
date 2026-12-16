@@ -1,15 +1,22 @@
 # Tích hợp V41 vào web tổng
 
-## Tự chọn một pattern trong ngày cho mỗi coin
+**42 coin được xét độc lập trên cả ba khung 15m, 1h và 4h.** Lấy danh sách từ `GET /api/assets`. Dùng `GET /api/market?symbol=ETHUSDT&tf=15m&view=v40`, rồi đổi `tf` sang `1h` hoặc `4h` để lấy mẫu riêng. Khi đổi coin, giao diện giữ khung đang xem. URL thiếu `tf` mặc định là `1h`.
 
-- Lấy danh sách từ `GET /api/assets`. Dùng `GET /api/market?symbol=ETHUSDT&tf=auto&view=v40` để mở chart, rồi dùng `timeframe` thực trả về cho tick, WebSocket và các lần refresh. Giao diện tự chọn nếu URL không có `tf` hoặc khi đổi coin. Chỉ định `tf=15m`, `1h`, `4h` hoặc `1d` sẽ giữ khung yêu cầu.
-- `GET /api/coverage?symbol=ETHUSDT` trả lựa chọn của coin. Các phản hồi market và patterns ở ba khung intraday có thêm `coverage`. Chọn phần tử của `signals` theo `coverage.id` ở đúng `coverage.timeframe`. Không vẽ mẫu lên khung khác. Khung 1d không tham gia chọn mẫu.
-- Ưu tiên pattern gốc đang mở có thể kích hoạt, rồi đến pattern tham khảo đang mở của pipeline. Loại mẫu lịch sử dựng lại, bootstrap và mẫu đã đóng. Các kết quả gốc được giữ nguyên.
-- Nếu cả ba khung thiếu kết quả, `scanner_reference` dùng chính `Scanner` trong `engine/research_model.py`, với thông số hình học mặc định, độc lập với registry. Chỉ xét đuôi nến đóng liên tục và hợp lệ, tối thiểu 24 và tối đa 227 nến. Căn bước quét 4 nến theo UTC. Gộp cấu trúc theo lần xác nhận đầu tiên, yêu cầu độ khớp ≥85%, có ít nhất một nến đóng sau xác nhận và chưa đủ 48 nến. Bỏ mẫu khi giá đã chạm một trong hai biên bằng giá mở nến kế tiếp ± chiều cao mẫu. Khi cùng mức ưu tiên, chọn điểm hình dạng cao nhất, sau đó mốc xác nhận mới nhất và ID để phá hòa.
-- Nếu vẫn thiếu mẫu, `nearest_shape` so sánh đường đóng cửa 24/48/96 nến với các mẫu đường cong chuẩn bằng 1 trừ RMSE chuẩn hóa. Đây là đối chiếu hình dạng chưa xác nhận, có `status=REFERENCE`, `coverage.active=false`. Dữ liệu phẳng, lỗi hoặc không đủ nến có thể trả `unavailable`. Không tạo tín hiệu giả để đủ số lượng.
-- Cả hai loại bổ sung chỉ xuất hiện trên đúng khung được chọn, có `reference_only=true`, `actionable=false`, `prediction=null` và không có mức vào lệnh, TP, SL. Không ghi vào ledger, không sửa OOS hay ngưỡng kích hoạt. `coverage.active` chỉ cho biết mẫu còn mở tại thời điểm dữ liệu. Với snapshot, luôn tắt cảnh báo. Với live, kiểm tra thêm pipeline, `actionable`, `status`, `reference_only` và `bootstrap_snapshot` trước khi phát thông báo.
+`GET /api/coverage?symbol=ETHUSDT` trả `expected_pairs=3`, số cặp có kết quả, số cặp đã nhận diện pattern, số mẫu còn mở và object `frames` chứa ba bản ghi riêng. Phản hồi market và patterns có `coverage` cho khung yêu cầu và `coverage_by_timeframe` cho cả ba khung. Dùng `coverage.id` để chọn phần tử trong `signals`. `coverage.timeframe` phải trùng `timeframe` của phản hồi. Khung 1d không tham gia chọn mẫu.
 
-Các worker chạy nền chỉ dành cho BTC và các thị trường có registry. Các mã chưa có registry được đọc theo yêu cầu, mỗi khung tối đa 1.000 nến, dùng cache theo nến đóng. Nếu đăng ký kiểm định sau này, bổ sung mã vào `research-settings.json`, chạy quy trình nghiên cứu và khởi động lại service. File `demo-data/liquid/coverage.json` ghi lần quét snapshot riêng cho 30 mã, không thay thế registry.
+Mỗi khung ưu tiên pattern gốc đang mở có thể kích hoạt, rồi đến pattern tham khảo đang mở của pipeline. Loại mẫu lịch sử dựng lại, bootstrap và mẫu đã đóng khỏi lựa chọn ưu tiên. Các kết quả gốc vẫn được giữ trong danh sách.
+
+Nếu một khung thiếu kết quả, `scanner_reference` dùng `Scanner` trong `engine/research_model.py`, với thông số hình học mặc định, độc lập với registry. Chỉ xét đuôi nến đóng liên tục, hợp lệ, tối thiểu 24 và tối đa 227 nến. Bước quét 4 nến căn theo UTC. Gộp cấu trúc theo lần xác nhận đầu, yêu cầu điểm hình dạng ≥85%, có ít nhất một nến đóng sau xác nhận và chưa đủ 48 nến. Bỏ mẫu khi giá chạm một trong hai biên bằng giá mở nến kế tiếp ± chiều cao mẫu. Trong cùng một lớp ưu tiên, chọn điểm hình dạng cao nhất, sau đó mốc xác nhận mới nhất và ID để phá hòa.
+
+Nếu không có mẫu đang mở, `historical_reference` chọn pattern được Scanner nhận diện từ các nến trước, với điểm hình dạng ≥85%. Ưu tiên lần xác nhận gần nhất. Mẫu phải đã chạm biên hoặc hết 48 nến và được ghi rõ đã đóng. `coverage.detected=true`, `coverage.active=false`.
+
+Nếu vẫn thiếu, `nearest_shape` so sánh đường đóng cửa 24/48/96 nến của chính coin và khung đó với mẫu đường cong chuẩn bằng 1 trừ RMSE chuẩn hóa. Đây là hình dạng chưa xác nhận, có `status=REFERENCE`, `coverage.active=false`. Điểm hình dạng được giữ nguyên dù thấp hơn 85%. Dữ liệu phẳng, lỗi hoặc thiếu có thể trả `unavailable`.
+
+Các loại bổ sung có `reference_only=true`, `actionable=false`, `prediction=null` và các mức vào lệnh, TP, SL là null. Chúng không ghi vào ledger OOS. `covered_pairs` đếm mọi kết quả có ID, `detected_pairs` đếm pattern qua bộ quét (đang mở hoặc đã đóng), còn `active_pairs` chỉ đếm mẫu có `status=OPEN`. Với snapshot, tắt cảnh báo. Với live, kiểm tra pipeline, `actionable`, `status`, `reference_only` và `bootstrap_snapshot` trước khi phát thông báo.
+
+Worker nền dành cho BTC và các thị trường có registry. Các mã chưa có registry được tải theo yêu cầu, mỗi khung tối đa 1.000 nến, dùng cache theo nến đóng. Mỗi lựa chọn được tính riêng theo khung. Để kiểm định coin mới, bổ sung mã vào `research-settings.json`, chạy quy trình nghiên cứu và khởi động lại service. File `demo-data/liquid/coverage.json` ghi coverage của 126 cặp. Registry hiện có 6 thị trường NEAR/SOL.
+
+`demo_server.py` mặc định dùng snapshot 42 coin, `--legacy` mở các bộ V41 gốc. `tf=auto` được giữ cho client cũ. Trong live nó trả 1h, trong chế độ snapshot tương thích nó chọn một khung ưu tiên. Client nên truyền khung cụ thể và đọc `coverage_by_timeframe`.
 
 ## Kiến trúc demo
 

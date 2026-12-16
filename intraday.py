@@ -1,4 +1,4 @@
-"""Choose one display pattern per coin without changing the OOS pipeline."""
+"""Choose a display pattern independently for each coin and intraday timeframe."""
 from functools import lru_cache
 from pathlib import Path
 import sys
@@ -43,7 +43,7 @@ def rank(signal):
 
 
 @lru_cache(maxsize=192)
-def scan_open(symbol, tf, window):
+def scan_references(symbol, tf, window):
     """Replay the original detectors. Freeze first confirmation before testing age or exits."""
     bars = [dict(zip(FIELDS, row)) for row in window]
     scanner = Scanner(symbol, tf)
@@ -51,19 +51,37 @@ def scan_open(symbol, tf, window):
     matches = []
     for signal in collapse_occurrences(detections):
         after = bars[signal["index"] + 1:]
-        if not 0 < len(after) < HORIZON:
+        if not after:
             continue
         entry, height = after[0]["open"], signal["height"]
-        if entry <= height or any(b["high"] >= entry + height or b["low"] <= entry - height for b in after):
+        if entry <= height:
             continue
+        status = "EXPIRED" if len(after) >= HORIZON else "OPEN"
+        ended_at = after[HORIZON-1]['time'] if len(after) >= HORIZON else None
+        for bar in after[:HORIZON]:
+            upper, lower = bar["high"] >= entry+height, bar["low"] <= entry-height
+            if upper or lower:
+                status = "AMBIGUOUS" if upper and lower else "TP" if upper == (signal["sign"] == 1) else "SL"
+                ended_at = bar['time']
+                break
         # Price levels are used for expiration only. Never advertise a trade
         # or attach accuracy/forecast data from another configuration.
-        matches.append({**signal, "status": "OPEN", "coverage_kind": "scanner_reference",
+        matches.append({**signal, "status": status,
+                        "coverage_kind": "scanner_reference" if status == "OPEN" else "historical_reference",
                         "accuracy_source": "unvalidated_shape", "reference_only": True,
                         "research_only": True, "actionable": False, "prediction": None,
                         "entry": None, "tp": None, "sl": None, "close": None, "pnl": None,
-                        "bars_since_detection": len(after)})
+                        "bars_since_detection": len(after), "closed_at": ended_at})
     return sorted(matches, key=rank, reverse=True)
+
+
+@lru_cache(maxsize=192)
+def scan_open(symbol, tf, window):
+    return [s for s in scan_references(symbol, tf, window) if s["status"] == "OPEN"]
+
+
+def scan_history(symbol, tf, window):
+    return [s for s in scan_references(symbol, tf, window) if s["status"] != "OPEN"]
 
 
 def nearest_shape(symbol, tf, window):
@@ -119,24 +137,43 @@ def choose(symbol, frames):
                   for s in scan_open(symbol, tf, window) if structure_key(s) not in seen]
     if candidates:
         return max(candidates, key=rank)
+    historical = [s for tf, window in windows.items() if len(window) >= min(WINDOWS)
+                  for s in scan_history(symbol, tf, window) if structure_key(s) not in seen]
+    if historical:
+        return max(historical, key=lambda s: (s["available_at"], *rank(s)))
     shapes = [nearest_shape(symbol, tf, w) for tf, w in windows.items()]
     return max(filter(None, shapes), key=rank, default=None)
 
 
-def summary(symbol, choice):
+def choose_each(symbol, frames):
+    """Each frame has its own candidate pool, ranking, age and fallback."""
+    return {tf: choose(symbol, {tf: frames[tf]}) if tf in frames else None for tf in FRAMES}
+
+
+def summary(symbol, choice, tf=None):
     if choice is None:
-        return dict(symbol=symbol, timeframe=None, id=None, kind="unavailable", active=False, reference_only=False)
+        return dict(symbol=symbol, timeframe=tf, id=None, kind="unavailable", detected=False, active=False, reference_only=False)
     return dict(symbol=symbol, timeframe=choice["tf"], id=choice["id"], name=choice["name"],
                 kind=choice.get("coverage_kind", "native"), active=choice["status"] == "OPEN",
+                detected=choice.get("coverage_kind") != "nearest_shape",
                 reference_only=bool(choice.get("reference_only")), similarity=round(choice["similarity"], 3),
                 available_at=choice["available_at"])
 
 
-def present(data, choice):
+def coverage_report(symbol, choices):
+    frames = {tf: summary(symbol, choices.get(tf), tf) for tf in FRAMES}
+    return dict(symbol=symbol, expected_pairs=len(FRAMES), covered_pairs=sum(r['id'] is not None for r in frames.values()),
+                detected_pairs=sum(r['detected'] for r in frames.values()),
+                active_pairs=sum(r['active'] for r in frames.values()), frames=frames)
+
+
+def present(data, choices):
     """Decorate a response only. Pipeline signals, counters and snapshots stay untouched."""
     if data["timeframe"] not in FRAMES:
         return data
-    result = {**data, "coverage": summary(data["symbol"], choice)}
+    report = coverage_report(data['symbol'], choices)
+    choice = choices.get(data["timeframe"])
+    result = {**data, "coverage": report["frames"][data["timeframe"]], "coverage_by_timeframe": report["frames"]}
     if (choice and choice.get("coverage_kind") and choice["tf"] == data["timeframe"]
             and not any(s["id"] == choice["id"] for s in data["signals"])):
         result["signals"] = [choice, *data["signals"]]

@@ -1,0 +1,2513 @@
+{
+  "as_of_ms": 1797398780729,
+  "method": "default Scanner, first confirmation per structure, last 1000 closed bars, first 120 bars excluded from frequency",
+  "interpretation": "descriptive geometry benchmark over different calendar spans, no OOS qualification or forward performance estimate",
+  "by_timeframe": {
+    "15m": {
+      "markets": 42,
+      "median_occurrences_per_day": 24.81815,
+      "min_occurrences_per_day": 15.2727,
+      "max_occurrences_per_day": 44.1818,
+      "median_holding_bars": 25.0,
+      "median_holding_hours": 6.25,
+      "maximum_lifetime_hours": 12.0,
+      "status_totals": {
+        "PENDING": 350,
+        "SL": 3113,
+        "EXPIRED": 3358,
+        "TP": 3124,
+        "AMBIGUOUS": 45
+      }
+    },
+    "1h": {
+      "markets": 42,
+      "median_occurrences_per_day": 7.26815,
+      "min_occurrences_per_day": 4.6636,
+      "max_occurrences_per_day": 8.9455,
+      "median_holding_bars": 20.0,
+      "median_holding_hours": 20.0,
+      "maximum_lifetime_hours": 48.0,
+      "status_totals": {
+        "PENDING": 295,
+        "TP": 3886,
+        "SL": 3633,
+        "EXPIRED": 3202,
+        "AMBIGUOUS": 29
+      }
+    },
+    "4h": {
+      "markets": 42,
+      "median_occurrences_per_day": 1.94655,
+      "min_occurrences_per_day": 1.0568,
+      "max_occurrences_per_day": 2.2636,
+      "median_holding_bars": 17,
+      "median_holding_hours": 68.0,
+      "maximum_lifetime_hours": 192.0,
+      "status_totals": {
+        "PENDING": 308,
+        "TP": 4212,
+        "EXPIRED": 2987,
+        "SL": 4043,
+        "AMBIGUOUS": 23
+      }
+    }
+  },
+  "registry": {
+    "markets": [
+      "NEARUSDT:4h",
+      "NEARUSDT:1h",
+      "NEARUSDT:15m",
+      "SOLUSDT:4h",
+      "SOLUSDT:1h",
+      "SOLUSDT:15m"
+    ],
+    "configurations": 1848,
+    "qualified": 18,
+    "status_counts": {
+      "win_rate_not_above_55": 738,
+      "insufficient_test_samples": 1092,
+      "qualified": 18
+    },
+    "floors": {
+      "NEARUSDT:4h": 20,
+      "NEARUSDT:1h": 30,
+      "NEARUSDT:15m": 50,
+      "SOLUSDT:4h": 20,
+      "SOLUSDT:1h": 30,
+      "SOLUSDT:15m": 50
+    },
+    "holdout_used_to_select_floor": true,
+    "statistical_evidence_5pct": 0
+  },
+  "results": [
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 232,
+      "distinct_occurrences": 205,
+      "detections_per_day": 22.3636,
+      "completed": 199,
+      "statuses": {
+        "PENDING": 6,
+        "SL": 47,
+        "EXPIRED": 90,
+        "TP": 62
+      },
+      "median_holding_bars": 39,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 327,
+      "distinct_occurrences": 290,
+      "detections_per_day": 7.9091,
+      "completed": 277,
+      "statuses": {
+        "PENDING": 13,
+        "TP": 101,
+        "SL": 88,
+        "EXPIRED": 87,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 21,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 272,
+      "distinct_occurrences": 220,
+      "detections_per_day": 1.5,
+      "completed": 207,
+      "statuses": {
+        "PENDING": 13,
+        "TP": 68,
+        "EXPIRED": 62,
+        "SL": 77
+      },
+      "median_holding_bars": 20,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 200,
+      "distinct_occurrences": 183,
+      "detections_per_day": 19.9636,
+      "completed": 177,
+      "statuses": {
+        "PENDING": 6,
+        "SL": 56,
+        "EXPIRED": 79,
+        "TP": 42
+      },
+      "median_holding_bars": 39,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 277,
+      "distinct_occurrences": 243,
+      "detections_per_day": 6.6273,
+      "completed": 232,
+      "statuses": {
+        "PENDING": 11,
+        "SL": 85,
+        "TP": 77,
+        "EXPIRED": 70
+      },
+      "median_holding_bars": 22.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 307,
+      "distinct_occurrences": 275,
+      "detections_per_day": 1.875,
+      "completed": 265,
+      "statuses": {
+        "PENDING": 10,
+        "TP": 97,
+        "SL": 87,
+        "EXPIRED": 81
+      },
+      "median_holding_bars": 21,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 228,
+      "distinct_occurrences": 211,
+      "detections_per_day": 23.0182,
+      "completed": 200,
+      "statuses": {
+        "PENDING": 11,
+        "SL": 50,
+        "EXPIRED": 95,
+        "TP": 55
+      },
+      "median_holding_bars": 40.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 305,
+      "distinct_occurrences": 257,
+      "detections_per_day": 7.0091,
+      "completed": 247,
+      "statuses": {
+        "PENDING": 10,
+        "TP": 101,
+        "SL": 70,
+        "AMBIGUOUS": 2,
+        "EXPIRED": 74
+      },
+      "median_holding_bars": 22,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 327,
+      "distinct_occurrences": 290,
+      "detections_per_day": 1.9773,
+      "completed": 281,
+      "statuses": {
+        "PENDING": 9,
+        "SL": 90,
+        "TP": 98,
+        "EXPIRED": 93
+      },
+      "median_holding_bars": 24,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ZECUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 248,
+      "distinct_occurrences": 210,
+      "detections_per_day": 22.9091,
+      "completed": 203,
+      "statuses": {
+        "PENDING": 7,
+        "SL": 61,
+        "EXPIRED": 83,
+        "TP": 59
+      },
+      "median_holding_bars": 34,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ZECUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 306,
+      "distinct_occurrences": 277,
+      "detections_per_day": 7.5545,
+      "completed": 268,
+      "statuses": {
+        "PENDING": 9,
+        "TP": 93,
+        "SL": 97,
+        "EXPIRED": 78
+      },
+      "median_holding_bars": 19.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ZECUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 347,
+      "distinct_occurrences": 320,
+      "detections_per_day": 2.1818,
+      "completed": 318,
+      "statuses": {
+        "PENDING": 2,
+        "TP": 107,
+        "SL": 126,
+        "EXPIRED": 84,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 16.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "XRPUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 245,
+      "distinct_occurrences": 210,
+      "detections_per_day": 22.9091,
+      "completed": 204,
+      "statuses": {
+        "PENDING": 6,
+        "TP": 59,
+        "SL": 52,
+        "EXPIRED": 92,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 36.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "XRPUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 333,
+      "distinct_occurrences": 314,
+      "detections_per_day": 8.5636,
+      "completed": 297,
+      "statuses": {
+        "PENDING": 17,
+        "SL": 84,
+        "TP": 110,
+        "EXPIRED": 103
+      },
+      "median_holding_bars": 31,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "XRPUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 284,
+      "distinct_occurrences": 259,
+      "detections_per_day": 1.7659,
+      "completed": 249,
+      "statuses": {
+        "PENDING": 10,
+        "TP": 92,
+        "SL": 88,
+        "EXPIRED": 69
+      },
+      "median_holding_bars": 23,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "BNBUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 251,
+      "distinct_occurrences": 225,
+      "detections_per_day": 24.5455,
+      "completed": 208,
+      "statuses": {
+        "PENDING": 17,
+        "SL": 56,
+        "EXPIRED": 91,
+        "TP": 61
+      },
+      "median_holding_bars": 37.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "BNBUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 244,
+      "distinct_occurrences": 211,
+      "detections_per_day": 5.7545,
+      "completed": 203,
+      "statuses": {
+        "PENDING": 8,
+        "TP": 72,
+        "SL": 48,
+        "EXPIRED": 83
+      },
+      "median_holding_bars": 37,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "BNBUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 298,
+      "distinct_occurrences": 273,
+      "detections_per_day": 1.8614,
+      "completed": 262,
+      "statuses": {
+        "PENDING": 11,
+        "EXPIRED": 62,
+        "TP": 110,
+        "SL": 90
+      },
+      "median_holding_bars": 19.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "NEARUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 270,
+      "distinct_occurrences": 225,
+      "detections_per_day": 24.5455,
+      "completed": 220,
+      "statuses": {
+        "PENDING": 5,
+        "SL": 67,
+        "EXPIRED": 90,
+        "TP": 63
+      },
+      "median_holding_bars": 30.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "NEARUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 349,
+      "distinct_occurrences": 310,
+      "detections_per_day": 8.4545,
+      "completed": 301,
+      "statuses": {
+        "PENDING": 9,
+        "TP": 100,
+        "SL": 122,
+        "EXPIRED": 78,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 14,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "NEARUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 339,
+      "distinct_occurrences": 300,
+      "detections_per_day": 2.0455,
+      "completed": 293,
+      "statuses": {
+        "PENDING": 7,
+        "TP": 116,
+        "SL": 86,
+        "EXPIRED": 90,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 20,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "EDENUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 343,
+      "distinct_occurrences": 297,
+      "detections_per_day": 32.4,
+      "completed": 284,
+      "statuses": {
+        "PENDING": 9,
+        "TP": 143,
+        "EXPIRED": 67,
+        "SL": 71,
+        "AMBIGUOUS": 3
+      },
+      "median_holding_bars": 15.5,
+      "invalid_risk": 4
+    },
+    {
+      "symbol": "EDENUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 350,
+      "distinct_occurrences": 307,
+      "detections_per_day": 8.3727,
+      "completed": 305,
+      "statuses": {
+        "TP": 116,
+        "SL": 123,
+        "EXPIRED": 66
+      },
+      "median_holding_bars": 18,
+      "invalid_risk": 2
+    },
+    {
+      "symbol": "EDENUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 353,
+      "distinct_occurrences": 293,
+      "detections_per_day": 1.9977,
+      "completed": 291,
+      "statuses": {
+        "PENDING": 2,
+        "TP": 109,
+        "SL": 116,
+        "EXPIRED": 66
+      },
+      "median_holding_bars": 14,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "STRKUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 296,
+      "distinct_occurrences": 251,
+      "detections_per_day": 27.3818,
+      "completed": 240,
+      "statuses": {
+        "PENDING": 11,
+        "TP": 85,
+        "SL": 64,
+        "EXPIRED": 91
+      },
+      "median_holding_bars": 28.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "STRKUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 298,
+      "distinct_occurrences": 271,
+      "detections_per_day": 7.3909,
+      "completed": 266,
+      "statuses": {
+        "PENDING": 5,
+        "TP": 110,
+        "SL": 76,
+        "EXPIRED": 80
+      },
+      "median_holding_bars": 21.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "STRKUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 289,
+      "distinct_occurrences": 251,
+      "detections_per_day": 1.7114,
+      "completed": 247,
+      "statuses": {
+        "PENDING": 3,
+        "SL": 89,
+        "TP": 90,
+        "EXPIRED": 68
+      },
+      "median_holding_bars": 18,
+      "invalid_risk": 1
+    },
+    {
+      "symbol": "HYPEUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 215,
+      "distinct_occurrences": 187,
+      "detections_per_day": 20.4,
+      "completed": 179,
+      "statuses": {
+        "PENDING": 8,
+        "TP": 58,
+        "EXPIRED": 68,
+        "SL": 53
+      },
+      "median_holding_bars": 27,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "HYPEUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 309,
+      "distinct_occurrences": 267,
+      "detections_per_day": 7.2818,
+      "completed": 262,
+      "statuses": {
+        "PENDING": 5,
+        "TP": 100,
+        "SL": 94,
+        "EXPIRED": 68
+      },
+      "median_holding_bars": 15.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "HYPEUSDT",
+      "timeframe": "4h",
+      "source_bars": 497,
+      "warmup_bars": 120,
+      "observed_days": 62.8333,
+      "raw_detections": 151,
+      "distinct_occurrences": 116,
+      "detections_per_day": 1.8462,
+      "completed": 107,
+      "statuses": {
+        "PENDING": 9,
+        "SL": 35,
+        "TP": 48,
+        "EXPIRED": 24
+      },
+      "median_holding_bars": 16,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 252,
+      "distinct_occurrences": 219,
+      "detections_per_day": 23.8909,
+      "completed": 210,
+      "statuses": {
+        "PENDING": 9,
+        "TP": 64,
+        "EXPIRED": 98,
+        "SL": 48
+      },
+      "median_holding_bars": 33.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 270,
+      "distinct_occurrences": 248,
+      "detections_per_day": 6.7636,
+      "completed": 240,
+      "statuses": {
+        "PENDING": 8,
+        "SL": 78,
+        "TP": 88,
+        "EXPIRED": 74
+      },
+      "median_holding_bars": 26.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 317,
+      "distinct_occurrences": 283,
+      "detections_per_day": 1.9295,
+      "completed": 273,
+      "statuses": {
+        "PENDING": 10,
+        "TP": 111,
+        "SL": 87,
+        "EXPIRED": 75
+      },
+      "median_holding_bars": 15,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ENAUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 287,
+      "distinct_occurrences": 248,
+      "detections_per_day": 27.0545,
+      "completed": 234,
+      "statuses": {
+        "PENDING": 14,
+        "SL": 76,
+        "TP": 93,
+        "EXPIRED": 65
+      },
+      "median_holding_bars": 16.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ENAUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 245,
+      "distinct_occurrences": 222,
+      "detections_per_day": 6.0545,
+      "completed": 218,
+      "statuses": {
+        "PENDING": 4,
+        "TP": 80,
+        "SL": 74,
+        "EXPIRED": 63,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 18.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ENAUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 275,
+      "distinct_occurrences": 253,
+      "detections_per_day": 1.725,
+      "completed": 247,
+      "statuses": {
+        "PENDING": 6,
+        "TP": 101,
+        "SL": 76,
+        "EXPIRED": 69,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 16,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "TRXUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 159,
+      "distinct_occurrences": 140,
+      "detections_per_day": 15.2727,
+      "completed": 132,
+      "statuses": {
+        "PENDING": 8,
+        "EXPIRED": 79,
+        "SL": 17,
+        "TP": 36
+      },
+      "median_holding_bars": 48.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "TRXUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 181,
+      "distinct_occurrences": 171,
+      "detections_per_day": 4.6636,
+      "completed": 162,
+      "statuses": {
+        "PENDING": 9,
+        "TP": 58,
+        "EXPIRED": 79,
+        "SL": 25
+      },
+      "median_holding_bars": 45.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "TRXUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 177,
+      "distinct_occurrences": 155,
+      "detections_per_day": 1.0568,
+      "completed": 148,
+      "statuses": {
+        "PENDING": 7,
+        "EXPIRED": 73,
+        "TP": 38,
+        "SL": 35,
+        "AMBIGUOUS": 2
+      },
+      "median_holding_bars": 48.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 273,
+      "distinct_occurrences": 232,
+      "detections_per_day": 25.3091,
+      "completed": 227,
+      "statuses": {
+        "PENDING": 5,
+        "SL": 95,
+        "TP": 67,
+        "EXPIRED": 65
+      },
+      "median_holding_bars": 18,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 340,
+      "distinct_occurrences": 291,
+      "detections_per_day": 7.9364,
+      "completed": 280,
+      "statuses": {
+        "PENDING": 11,
+        "TP": 90,
+        "SL": 85,
+        "EXPIRED": 105
+      },
+      "median_holding_bars": 28.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "PEPEUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 305,
+      "distinct_occurrences": 252,
+      "detections_per_day": 1.7182,
+      "completed": 245,
+      "statuses": {
+        "PENDING": 7,
+        "SL": 91,
+        "TP": 80,
+        "EXPIRED": 74
+      },
+      "median_holding_bars": 20,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "LTCUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 233,
+      "distinct_occurrences": 222,
+      "detections_per_day": 24.2182,
+      "completed": 218,
+      "statuses": {
+        "PENDING": 4,
+        "SL": 66,
+        "TP": 88,
+        "EXPIRED": 64
+      },
+      "median_holding_bars": 29.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "LTCUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 273,
+      "distinct_occurrences": 254,
+      "detections_per_day": 6.9273,
+      "completed": 253,
+      "statuses": {
+        "PENDING": 1,
+        "TP": 93,
+        "SL": 93,
+        "EXPIRED": 67
+      },
+      "median_holding_bars": 17,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "LTCUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 299,
+      "distinct_occurrences": 268,
+      "detections_per_day": 1.8273,
+      "completed": 261,
+      "statuses": {
+        "PENDING": 7,
+        "TP": 93,
+        "EXPIRED": 72,
+        "SL": 96
+      },
+      "median_holding_bars": 20,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "UNIUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 253,
+      "distinct_occurrences": 227,
+      "detections_per_day": 24.7636,
+      "completed": 222,
+      "statuses": {
+        "PENDING": 5,
+        "SL": 69,
+        "EXPIRED": 86,
+        "TP": 66,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 23.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "UNIUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 320,
+      "distinct_occurrences": 286,
+      "detections_per_day": 7.8,
+      "completed": 280,
+      "statuses": {
+        "PENDING": 6,
+        "TP": 111,
+        "SL": 89,
+        "EXPIRED": 74,
+        "AMBIGUOUS": 6
+      },
+      "median_holding_bars": 20.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "UNIUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 319,
+      "distinct_occurrences": 275,
+      "detections_per_day": 1.875,
+      "completed": 266,
+      "statuses": {
+        "PENDING": 9,
+        "SL": 98,
+        "TP": 97,
+        "EXPIRED": 71
+      },
+      "median_holding_bars": 19.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "TAOUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 233,
+      "distinct_occurrences": 218,
+      "detections_per_day": 23.7818,
+      "completed": 213,
+      "statuses": {
+        "PENDING": 5,
+        "TP": 56,
+        "SL": 75,
+        "EXPIRED": 82
+      },
+      "median_holding_bars": 36,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "TAOUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 260,
+      "distinct_occurrences": 233,
+      "detections_per_day": 6.3545,
+      "completed": 219,
+      "statuses": {
+        "PENDING": 14,
+        "TP": 80,
+        "SL": 60,
+        "EXPIRED": 79
+      },
+      "median_holding_bars": 30,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "TAOUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 355,
+      "distinct_occurrences": 306,
+      "detections_per_day": 2.0864,
+      "completed": 299,
+      "statuses": {
+        "PENDING": 7,
+        "SL": 113,
+        "TP": 118,
+        "EXPIRED": 67,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 14,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ARKUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 350,
+      "distinct_occurrences": 318,
+      "detections_per_day": 34.6909,
+      "completed": 311,
+      "statuses": {
+        "PENDING": 3,
+        "SL": 137,
+        "TP": 130,
+        "EXPIRED": 44
+      },
+      "median_holding_bars": 9,
+      "invalid_risk": 4
+    },
+    {
+      "symbol": "ARKUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 272,
+      "distinct_occurrences": 240,
+      "detections_per_day": 6.5455,
+      "completed": 239,
+      "statuses": {
+        "PENDING": 1,
+        "SL": 96,
+        "TP": 87,
+        "AMBIGUOUS": 4,
+        "EXPIRED": 52
+      },
+      "median_holding_bars": 18,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ARKUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 309,
+      "distinct_occurrences": 269,
+      "detections_per_day": 1.8341,
+      "completed": 267,
+      "statuses": {
+        "AMBIGUOUS": 1,
+        "SL": 115,
+        "TP": 97,
+        "EXPIRED": 54
+      },
+      "median_holding_bars": 12,
+      "invalid_risk": 2
+    },
+    {
+      "symbol": "LINKUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 238,
+      "distinct_occurrences": 217,
+      "detections_per_day": 23.6727,
+      "completed": 211,
+      "statuses": {
+        "PENDING": 6,
+        "SL": 62,
+        "EXPIRED": 90,
+        "TP": 59
+      },
+      "median_holding_bars": 30,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "LINKUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 274,
+      "distinct_occurrences": 247,
+      "detections_per_day": 6.7364,
+      "completed": 241,
+      "statuses": {
+        "PENDING": 6,
+        "SL": 85,
+        "TP": 81,
+        "EXPIRED": 75
+      },
+      "median_holding_bars": 23,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "LINKUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 296,
+      "distinct_occurrences": 253,
+      "detections_per_day": 1.725,
+      "completed": 242,
+      "statuses": {
+        "PENDING": 11,
+        "TP": 104,
+        "SL": 79,
+        "EXPIRED": 59
+      },
+      "median_holding_bars": 21.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "SUIUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 275,
+      "distinct_occurrences": 238,
+      "detections_per_day": 25.9636,
+      "completed": 226,
+      "statuses": {
+        "PENDING": 12,
+        "TP": 57,
+        "SL": 75,
+        "EXPIRED": 94
+      },
+      "median_holding_bars": 41.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "SUIUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 280,
+      "distinct_occurrences": 260,
+      "detections_per_day": 7.0909,
+      "completed": 250,
+      "statuses": {
+        "PENDING": 10,
+        "TP": 89,
+        "SL": 97,
+        "EXPIRED": 64
+      },
+      "median_holding_bars": 18.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "SUIUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 318,
+      "distinct_occurrences": 288,
+      "detections_per_day": 1.9636,
+      "completed": 280,
+      "statuses": {
+        "PENDING": 8,
+        "TP": 99,
+        "SL": 109,
+        "EXPIRED": 72
+      },
+      "median_holding_bars": 17.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ADAUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 247,
+      "distinct_occurrences": 213,
+      "detections_per_day": 23.2364,
+      "completed": 207,
+      "statuses": {
+        "PENDING": 6,
+        "TP": 51,
+        "SL": 55,
+        "EXPIRED": 101
+      },
+      "median_holding_bars": 46,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ADAUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 306,
+      "distinct_occurrences": 281,
+      "detections_per_day": 7.6636,
+      "completed": 272,
+      "statuses": {
+        "PENDING": 9,
+        "SL": 111,
+        "TP": 87,
+        "EXPIRED": 74
+      },
+      "median_holding_bars": 18.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ADAUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 304,
+      "distinct_occurrences": 266,
+      "detections_per_day": 1.8136,
+      "completed": 258,
+      "statuses": {
+        "PENDING": 8,
+        "SL": 105,
+        "TP": 97,
+        "EXPIRED": 56
+      },
+      "median_holding_bars": 13.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "TRUMPUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 265,
+      "distinct_occurrences": 236,
+      "detections_per_day": 25.7455,
+      "completed": 232,
+      "statuses": {
+        "PENDING": 4,
+        "TP": 80,
+        "SL": 59,
+        "EXPIRED": 93
+      },
+      "median_holding_bars": 29.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "TRUMPUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 327,
+      "distinct_occurrences": 283,
+      "detections_per_day": 7.7182,
+      "completed": 277,
+      "statuses": {
+        "PENDING": 6,
+        "TP": 83,
+        "SL": 115,
+        "EXPIRED": 78,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 17,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "TRUMPUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 328,
+      "distinct_occurrences": 302,
+      "detections_per_day": 2.0591,
+      "completed": 299,
+      "statuses": {
+        "SL": 106,
+        "TP": 108,
+        "PENDING": 2,
+        "EXPIRED": 85
+      },
+      "median_holding_bars": 17,
+      "invalid_risk": 1
+    },
+    {
+      "symbol": "FRAXUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 350,
+      "distinct_occurrences": 318,
+      "detections_per_day": 34.6909,
+      "completed": 313,
+      "statuses": {
+        "PENDING": 5,
+        "TP": 130,
+        "SL": 121,
+        "AMBIGUOUS": 9,
+        "EXPIRED": 53
+      },
+      "median_holding_bars": 6,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "FRAXUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 309,
+      "distinct_occurrences": 272,
+      "detections_per_day": 7.4182,
+      "completed": 272,
+      "statuses": {
+        "TP": 100,
+        "SL": 100,
+        "EXPIRED": 70,
+        "AMBIGUOUS": 2
+      },
+      "median_holding_bars": 17.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "FRAXUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 344,
+      "distinct_occurrences": 319,
+      "detections_per_day": 2.175,
+      "completed": 319,
+      "statuses": {
+        "TP": 116,
+        "SL": 123,
+        "EXPIRED": 80
+      },
+      "median_holding_bars": 18,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "WLDUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 268,
+      "distinct_occurrences": 235,
+      "detections_per_day": 25.6364,
+      "completed": 229,
+      "statuses": {
+        "PENDING": 6,
+        "TP": 58,
+        "EXPIRED": 101,
+        "SL": 70
+      },
+      "median_holding_bars": 39,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "WLDUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 368,
+      "distinct_occurrences": 328,
+      "detections_per_day": 8.9455,
+      "completed": 323,
+      "statuses": {
+        "PENDING": 5,
+        "TP": 117,
+        "SL": 137,
+        "EXPIRED": 69
+      },
+      "median_holding_bars": 14,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "WLDUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 300,
+      "distinct_occurrences": 260,
+      "detections_per_day": 1.7727,
+      "completed": 254,
+      "statuses": {
+        "PENDING": 6,
+        "TP": 95,
+        "SL": 90,
+        "EXPIRED": 68,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 14.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "PUMPUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 262,
+      "distinct_occurrences": 228,
+      "detections_per_day": 24.8727,
+      "completed": 222,
+      "statuses": {
+        "PENDING": 6,
+        "EXPIRED": 91,
+        "TP": 73,
+        "SL": 58
+      },
+      "median_holding_bars": 32.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "PUMPUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 302,
+      "distinct_occurrences": 266,
+      "detections_per_day": 7.2545,
+      "completed": 259,
+      "statuses": {
+        "PENDING": 7,
+        "TP": 95,
+        "SL": 84,
+        "EXPIRED": 80
+      },
+      "median_holding_bars": 24,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "PUMPUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 332,
+      "distinct_occurrences": 296,
+      "detections_per_day": 2.0182,
+      "completed": 277,
+      "statuses": {
+        "PENDING": 19,
+        "SL": 100,
+        "TP": 104,
+        "EXPIRED": 73
+      },
+      "median_holding_bars": 15,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "CFGUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 263,
+      "distinct_occurrences": 223,
+      "detections_per_day": 24.3273,
+      "completed": 211,
+      "statuses": {
+        "PENDING": 12,
+        "SL": 74,
+        "TP": 75,
+        "EXPIRED": 61,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 19,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "CFGUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 323,
+      "distinct_occurrences": 274,
+      "detections_per_day": 7.4727,
+      "completed": 271,
+      "statuses": {
+        "PENDING": 3,
+        "TP": 109,
+        "SL": 69,
+        "EXPIRED": 93
+      },
+      "median_holding_bars": 23,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "CFGUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 363,
+      "distinct_occurrences": 332,
+      "detections_per_day": 2.2636,
+      "completed": 330,
+      "statuses": {
+        "PENDING": 1,
+        "TP": 138,
+        "SL": 108,
+        "EXPIRED": 84
+      },
+      "median_holding_bars": 20.0,
+      "invalid_risk": 1
+    },
+    {
+      "symbol": "AAVEUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 241,
+      "distinct_occurrences": 220,
+      "detections_per_day": 24.0,
+      "completed": 208,
+      "statuses": {
+        "PENDING": 12,
+        "EXPIRED": 74,
+        "SL": 69,
+        "TP": 65
+      },
+      "median_holding_bars": 31.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "AAVEUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 303,
+      "distinct_occurrences": 269,
+      "detections_per_day": 7.3364,
+      "completed": 260,
+      "statuses": {
+        "PENDING": 9,
+        "SL": 86,
+        "TP": 104,
+        "EXPIRED": 70
+      },
+      "median_holding_bars": 16.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "AAVEUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 315,
+      "distinct_occurrences": 292,
+      "detections_per_day": 1.9909,
+      "completed": 274,
+      "statuses": {
+        "PENDING": 18,
+        "TP": 104,
+        "SL": 86,
+        "EXPIRED": 84
+      },
+      "median_holding_bars": 19.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ALGOUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 303,
+      "distinct_occurrences": 269,
+      "detections_per_day": 29.3455,
+      "completed": 260,
+      "statuses": {
+        "SL": 85,
+        "PENDING": 9,
+        "TP": 64,
+        "EXPIRED": 111
+      },
+      "median_holding_bars": 36.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ALGOUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 280,
+      "distinct_occurrences": 241,
+      "detections_per_day": 6.5727,
+      "completed": 235,
+      "statuses": {
+        "PENDING": 6,
+        "SL": 83,
+        "TP": 96,
+        "EXPIRED": 56
+      },
+      "median_holding_bars": 16,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ALGOUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 319,
+      "distinct_occurrences": 288,
+      "detections_per_day": 1.9636,
+      "completed": 278,
+      "statuses": {
+        "PENDING": 10,
+        "TP": 109,
+        "SL": 101,
+        "EXPIRED": 68
+      },
+      "median_holding_bars": 13.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "INITUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 273,
+      "distinct_occurrences": 261,
+      "detections_per_day": 28.4727,
+      "completed": 245,
+      "statuses": {
+        "PENDING": 16,
+        "TP": 76,
+        "SL": 86,
+        "EXPIRED": 83
+      },
+      "median_holding_bars": 21,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "INITUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 269,
+      "distinct_occurrences": 238,
+      "detections_per_day": 6.4909,
+      "completed": 225,
+      "statuses": {
+        "PENDING": 11,
+        "SL": 73,
+        "TP": 101,
+        "EXPIRED": 50,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 17,
+      "invalid_risk": 2
+    },
+    {
+      "symbol": "INITUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 307,
+      "distinct_occurrences": 278,
+      "detections_per_day": 1.8955,
+      "completed": 269,
+      "statuses": {
+        "PENDING": 7,
+        "TP": 127,
+        "SL": 86,
+        "EXPIRED": 55,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 16,
+      "invalid_risk": 2
+    },
+    {
+      "symbol": "ASTERUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 251,
+      "distinct_occurrences": 214,
+      "detections_per_day": 23.3455,
+      "completed": 200,
+      "statuses": {
+        "PENDING": 14,
+        "EXPIRED": 80,
+        "SL": 62,
+        "TP": 58
+      },
+      "median_holding_bars": 33.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ASTERUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 269,
+      "distinct_occurrences": 241,
+      "detections_per_day": 6.5727,
+      "completed": 237,
+      "statuses": {
+        "PENDING": 4,
+        "TP": 77,
+        "SL": 81,
+        "EXPIRED": 79
+      },
+      "median_holding_bars": 21,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ASTERUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 318,
+      "distinct_occurrences": 292,
+      "detections_per_day": 1.9909,
+      "completed": 285,
+      "statuses": {
+        "PENDING": 7,
+        "SL": 119,
+        "TP": 94,
+        "EXPIRED": 71,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 18,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "BANKUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 461,
+      "distinct_occurrences": 405,
+      "detections_per_day": 44.1818,
+      "completed": 395,
+      "statuses": {
+        "PENDING": 10,
+        "TP": 168,
+        "EXPIRED": 43,
+        "SL": 159,
+        "AMBIGUOUS": 25
+      },
+      "median_holding_bars": 3,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "BANKUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 272,
+      "distinct_occurrences": 247,
+      "detections_per_day": 6.7364,
+      "completed": 242,
+      "statuses": {
+        "PENDING": 5,
+        "TP": 89,
+        "SL": 90,
+        "EXPIRED": 62,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 13.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "BANKUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 282,
+      "distinct_occurrences": 260,
+      "detections_per_day": 1.7727,
+      "completed": 255,
+      "statuses": {
+        "AMBIGUOUS": 1,
+        "SL": 80,
+        "PENDING": 1,
+        "TP": 93,
+        "EXPIRED": 81
+      },
+      "median_holding_bars": 18,
+      "invalid_risk": 4
+    },
+    {
+      "symbol": "MIRAUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 358,
+      "distinct_occurrences": 310,
+      "detections_per_day": 33.8182,
+      "completed": 304,
+      "statuses": {
+        "PENDING": 6,
+        "TP": 120,
+        "SL": 118,
+        "EXPIRED": 63,
+        "AMBIGUOUS": 3
+      },
+      "median_holding_bars": 13.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "MIRAUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 307,
+      "distinct_occurrences": 276,
+      "detections_per_day": 7.5273,
+      "completed": 272,
+      "statuses": {
+        "PENDING": 4,
+        "SL": 104,
+        "AMBIGUOUS": 2,
+        "TP": 99,
+        "EXPIRED": 67
+      },
+      "median_holding_bars": 17.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "MIRAUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 289,
+      "distinct_occurrences": 256,
+      "detections_per_day": 1.7455,
+      "completed": 255,
+      "statuses": {
+        "PENDING": 1,
+        "TP": 90,
+        "SL": 97,
+        "EXPIRED": 64,
+        "AMBIGUOUS": 4
+      },
+      "median_holding_bars": 19,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "MEMEUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 264,
+      "distinct_occurrences": 238,
+      "detections_per_day": 25.9636,
+      "completed": 230,
+      "statuses": {
+        "PENDING": 8,
+        "TP": 70,
+        "SL": 87,
+        "EXPIRED": 73
+      },
+      "median_holding_bars": 17.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "MEMEUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 251,
+      "distinct_occurrences": 223,
+      "detections_per_day": 6.0818,
+      "completed": 212,
+      "statuses": {
+        "PENDING": 9,
+        "SL": 65,
+        "TP": 72,
+        "EXPIRED": 74,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 18.0,
+      "invalid_risk": 2
+    },
+    {
+      "symbol": "MEMEUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 299,
+      "distinct_occurrences": 267,
+      "detections_per_day": 1.8205,
+      "completed": 258,
+      "statuses": {
+        "PENDING": 5,
+        "SL": 103,
+        "TP": 90,
+        "EXPIRED": 65
+      },
+      "median_holding_bars": 17.5,
+      "invalid_risk": 4
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 191,
+      "distinct_occurrences": 175,
+      "detections_per_day": 19.0909,
+      "completed": 171,
+      "statuses": {
+        "PENDING": 4,
+        "SL": 36,
+        "EXPIRED": 89,
+        "TP": 45,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 48,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 282,
+      "distinct_occurrences": 245,
+      "detections_per_day": 6.6818,
+      "completed": 234,
+      "statuses": {
+        "PENDING": 11,
+        "SL": 82,
+        "TP": 72,
+        "EXPIRED": 80
+      },
+      "median_holding_bars": 30.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 335,
+      "distinct_occurrences": 296,
+      "detections_per_day": 2.0182,
+      "completed": 280,
+      "statuses": {
+        "PENDING": 16,
+        "TP": 93,
+        "SL": 124,
+        "EXPIRED": 63
+      },
+      "median_holding_bars": 13.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ARBUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 261,
+      "distinct_occurrences": 230,
+      "detections_per_day": 25.0909,
+      "completed": 221,
+      "statuses": {
+        "PENDING": 9,
+        "SL": 73,
+        "EXPIRED": 93,
+        "TP": 55
+      },
+      "median_holding_bars": 36,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ARBUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 298,
+      "distinct_occurrences": 262,
+      "detections_per_day": 7.1455,
+      "completed": 253,
+      "statuses": {
+        "PENDING": 9,
+        "TP": 94,
+        "SL": 76,
+        "EXPIRED": 83
+      },
+      "median_holding_bars": 18,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ARBUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 355,
+      "distinct_occurrences": 297,
+      "detections_per_day": 2.025,
+      "completed": 277,
+      "statuses": {
+        "PENDING": 20,
+        "SL": 97,
+        "EXPIRED": 88,
+        "TP": 92
+      },
+      "median_holding_bars": 15,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "OPGUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 293,
+      "distinct_occurrences": 274,
+      "detections_per_day": 29.8909,
+      "completed": 262,
+      "statuses": {
+        "PENDING": 12,
+        "SL": 102,
+        "TP": 90,
+        "EXPIRED": 70
+      },
+      "median_holding_bars": 18.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "OPGUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 336,
+      "distinct_occurrences": 300,
+      "detections_per_day": 8.1818,
+      "completed": 297,
+      "statuses": {
+        "TP": 107,
+        "SL": 80,
+        "PENDING": 3,
+        "EXPIRED": 109,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 23,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "OPGUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 321,
+      "distinct_occurrences": 295,
+      "detections_per_day": 2.0114,
+      "completed": 290,
+      "statuses": {
+        "PENDING": 5,
+        "SL": 100,
+        "TP": 123,
+        "EXPIRED": 65,
+        "AMBIGUOUS": 2
+      },
+      "median_holding_bars": 13.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ATUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 281,
+      "distinct_occurrences": 256,
+      "detections_per_day": 27.9273,
+      "completed": 248,
+      "statuses": {
+        "PENDING": 8,
+        "TP": 78,
+        "SL": 95,
+        "EXPIRED": 74,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 18.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ATUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 291,
+      "distinct_occurrences": 247,
+      "detections_per_day": 6.7364,
+      "completed": 243,
+      "statuses": {
+        "PENDING": 4,
+        "SL": 88,
+        "TP": 77,
+        "EXPIRED": 75,
+        "AMBIGUOUS": 3
+      },
+      "median_holding_bars": 18,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "ATUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 370,
+      "distinct_occurrences": 324,
+      "detections_per_day": 2.2091,
+      "completed": 323,
+      "statuses": {
+        "AMBIGUOUS": 3,
+        "SL": 124,
+        "TP": 127,
+        "EXPIRED": 69
+      },
+      "median_holding_bars": 9,
+      "invalid_risk": 1
+    },
+    {
+      "symbol": "XPLUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 321,
+      "distinct_occurrences": 283,
+      "detections_per_day": 30.8727,
+      "completed": 268,
+      "statuses": {
+        "PENDING": 15,
+        "TP": 88,
+        "SL": 94,
+        "EXPIRED": 86
+      },
+      "median_holding_bars": 22.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "XPLUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 322,
+      "distinct_occurrences": 287,
+      "detections_per_day": 7.8273,
+      "completed": 282,
+      "statuses": {
+        "PENDING": 5,
+        "TP": 105,
+        "SL": 96,
+        "EXPIRED": 80,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 20.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "XPLUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 336,
+      "distinct_occurrences": 312,
+      "detections_per_day": 2.1273,
+      "completed": 299,
+      "statuses": {
+        "TP": 101,
+        "PENDING": 12,
+        "SL": 105,
+        "EXPIRED": 92,
+        "AMBIGUOUS": 1
+      },
+      "median_holding_bars": 22,
+      "invalid_risk": 1
+    },
+    {
+      "symbol": "LUMIAUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 263,
+      "distinct_occurrences": 222,
+      "detections_per_day": 24.2182,
+      "completed": 215,
+      "statuses": {
+        "PENDING": 7,
+        "SL": 92,
+        "TP": 74,
+        "EXPIRED": 49
+      },
+      "median_holding_bars": 18,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "LUMIAUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 308,
+      "distinct_occurrences": 271,
+      "detections_per_day": 7.3909,
+      "completed": 268,
+      "statuses": {
+        "SL": 89,
+        "PENDING": 3,
+        "TP": 93,
+        "EXPIRED": 86
+      },
+      "median_holding_bars": 18.5,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "LUMIAUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 351,
+      "distinct_occurrences": 322,
+      "detections_per_day": 2.1955,
+      "completed": 319,
+      "statuses": {
+        "SL": 115,
+        "TP": 129,
+        "PENDING": 1,
+        "EXPIRED": 73,
+        "AMBIGUOUS": 2
+      },
+      "median_holding_bars": 14,
+      "invalid_risk": 2
+    },
+    {
+      "symbol": "QNTUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 243,
+      "distinct_occurrences": 216,
+      "detections_per_day": 23.5636,
+      "completed": 205,
+      "statuses": {
+        "PENDING": 11,
+        "TP": 69,
+        "EXPIRED": 83,
+        "SL": 53
+      },
+      "median_holding_bars": 39,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "QNTUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 313,
+      "distinct_occurrences": 268,
+      "detections_per_day": 7.3091,
+      "completed": 260,
+      "statuses": {
+        "PENDING": 8,
+        "TP": 95,
+        "EXPIRED": 87,
+        "AMBIGUOUS": 1,
+        "SL": 77
+      },
+      "median_holding_bars": 25.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "QNTUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 344,
+      "distinct_occurrences": 297,
+      "detections_per_day": 2.025,
+      "completed": 287,
+      "statuses": {
+        "PENDING": 7,
+        "SL": 103,
+        "TP": 106,
+        "EXPIRED": 78
+      },
+      "median_holding_bars": 14,
+      "invalid_risk": 3
+    },
+    {
+      "symbol": "INJUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 297,
+      "distinct_occurrences": 254,
+      "detections_per_day": 27.7091,
+      "completed": 245,
+      "statuses": {
+        "PENDING": 9,
+        "TP": 71,
+        "SL": 87,
+        "EXPIRED": 87
+      },
+      "median_holding_bars": 29,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "INJUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 321,
+      "distinct_occurrences": 285,
+      "detections_per_day": 7.7727,
+      "completed": 276,
+      "statuses": {
+        "PENDING": 9,
+        "TP": 88,
+        "SL": 99,
+        "EXPIRED": 89
+      },
+      "median_holding_bars": 22.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "INJUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 343,
+      "distinct_occurrences": 300,
+      "detections_per_day": 2.0455,
+      "completed": 294,
+      "statuses": {
+        "PENDING": 6,
+        "SL": 111,
+        "TP": 114,
+        "EXPIRED": 69
+      },
+      "median_holding_bars": 16.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "XLMUSDT",
+      "timeframe": "15m",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 9.1667,
+      "raw_detections": 273,
+      "distinct_occurrences": 235,
+      "detections_per_day": 25.6364,
+      "completed": 231,
+      "statuses": {
+        "PENDING": 4,
+        "SL": 81,
+        "TP": 63,
+        "EXPIRED": 87
+      },
+      "median_holding_bars": 27,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "XLMUSDT",
+      "timeframe": "1h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 36.6667,
+      "raw_detections": 286,
+      "distinct_occurrences": 248,
+      "detections_per_day": 6.7636,
+      "completed": 240,
+      "statuses": {
+        "PENDING": 8,
+        "SL": 79,
+        "TP": 89,
+        "EXPIRED": 72
+      },
+      "median_holding_bars": 23.0,
+      "invalid_risk": 0
+    },
+    {
+      "symbol": "XLMUSDT",
+      "timeframe": "4h",
+      "source_bars": 1000,
+      "warmup_bars": 120,
+      "observed_days": 146.6667,
+      "raw_detections": 294,
+      "distinct_occurrences": 245,
+      "detections_per_day": 1.6705,
+      "completed": 237,
+      "statuses": {
+        "PENDING": 8,
+        "SL": 77,
+        "TP": 89,
+        "EXPIRED": 71
+      },
+      "median_holding_bars": 20,
+      "invalid_risk": 0
+    }
+  ]
+}

@@ -6,23 +6,17 @@
       "glyph": "₿",
       "description": "Mạng thanh toán ngang hàng và tài sản số lớn nhất theo vốn hóa, vận hành bởi cộng đồng phát triển mã nguồn mở."
     },
-    "NEARUSDT": {
-      "ticker": "NEAR",
-      "name": "NEAR Protocol",
-      "glyph": "N",
-      "description": "NEAR Protocol · Nền tảng blockchain dùng cơ chế proof of stake. Giá và pattern được tính từ thị trường NEAR/USDT trên Binance Spot."
+    "ETHUSDT": {
+      "ticker": "ETH",
+      "name": "Ethereum",
+      "glyph": "E",
+      "description": "Ethereum · ETH/USDT · Binance Spot"
     },
     "SOLUSDT": {
       "ticker": "SOL",
       "name": "Solana",
       "glyph": "◎",
       "description": "Solana · Giá và pattern được tính riêng từ SOL/USDT trên Binance Spot."
-    },
-    "ETHUSDT": {
-      "ticker": "ETH",
-      "name": "Ethereum",
-      "glyph": "E",
-      "description": "Ethereum · ETH/USDT · Binance Spot"
     },
     "ZECUSDT": {
       "ticker": "ZEC",
@@ -41,6 +35,12 @@
       "name": "BNB",
       "glyph": "B",
       "description": "BNB · BNB/USDT · Binance Spot"
+    },
+    "NEARUSDT": {
+      "ticker": "NEAR",
+      "name": "NEAR Protocol",
+      "glyph": "N",
+      "description": "NEAR Protocol · Nền tảng blockchain dùng cơ chế proof of stake. Giá và pattern được tính từ thị trường NEAR/USDT trên Binance Spot."
     },
     "EDENUSDT": {
       "ticker": "EDEN",
@@ -114,29 +114,29 @@
       "glyph": "L",
       "description": "Chainlink · LINK/USDT · Binance Spot"
     },
-    "ADAUSDT": {
-      "ticker": "ADA",
-      "name": "Cardano",
-      "glyph": "A",
-      "description": "Cardano · ADA/USDT · Binance Spot"
-    },
     "SUIUSDT": {
       "ticker": "SUI",
       "name": "Sui",
       "glyph": "S",
       "description": "Sui · SUI/USDT · Binance Spot"
     },
-    "FRAXUSDT": {
-      "ticker": "FRAX",
-      "name": "FRAX",
-      "glyph": "F",
-      "description": "FRAX · FRAX/USDT · Binance Spot"
+    "ADAUSDT": {
+      "ticker": "ADA",
+      "name": "Cardano",
+      "glyph": "A",
+      "description": "Cardano · ADA/USDT · Binance Spot"
     },
     "TRUMPUSDT": {
       "ticker": "TRUMP",
       "name": "Official Trump",
       "glyph": "T",
       "description": "Official Trump · TRUMP/USDT · Binance Spot"
+    },
+    "FRAXUSDT": {
+      "ticker": "FRAX",
+      "name": "FRAX",
+      "glyph": "F",
+      "description": "FRAX · FRAX/USDT · Binance Spot"
     },
     "WLDUSDT": {
       "ticker": "WLD",
@@ -168,26 +168,137 @@
       "glyph": "A",
       "description": "Algorand · ALGO/USDT · Binance Spot"
     },
+    "INITUSDT": {
+      "ticker": "INIT",
+      "name": "Initia",
+      "glyph": "I",
+      "description": "Initia · INIT/USDT · Binance Spot"
+    },
     "ASTERUSDT": {
       "ticker": "ASTER",
       "name": "Aster",
       "glyph": "A",
       "description": "Aster · ASTER/USDT · Binance Spot"
     },
-    "INITUSDT": {
-      "ticker": "INIT",
-      "name": "Initia",
+    "BANKUSDT": {
+      "ticker": "BANK",
+      "name": "BANK",
+      "glyph": "B",
+      "description": "BANK · BANKUSDT · Binance Spot"
+    },
+    "MIRAUSDT": {
+      "ticker": "MIRA",
+      "name": "Mira",
+      "glyph": "M",
+      "description": "Mira · MIRAUSDT · Binance Spot"
+    },
+    "MEMEUSDT": {
+      "ticker": "MEME",
+      "name": "Memecoin",
+      "glyph": "M",
+      "description": "Memecoin · MEMEUSDT · Binance Spot"
+    },
+    "AVAXUSDT": {
+      "ticker": "AVAX",
+      "name": "Avalanche",
+      "glyph": "A",
+      "description": "Avalanche · AVAXUSDT · Binance Spot"
+    },
+    "ARBUSDT": {
+      "ticker": "ARB",
+      "name": "Arbitrum",
+      "glyph": "A",
+      "description": "Arbitrum · ARBUSDT · Binance Spot"
+    },
+    "OPGUSDT": {
+      "ticker": "OPG",
+      "name": "OPG",
+      "glyph": "O",
+      "description": "OPG · OPGUSDT · Binance Spot"
+    },
+    "ATUSDT": {
+      "ticker": "AT",
+      "name": "AT",
+      "glyph": "A",
+      "description": "AT · ATUSDT · Binance Spot"
+    },
+    "XPLUSDT": {
+      "ticker": "XPL",
+      "name": "Plasma",
+      "glyph": "X",
+      "description": "Plasma · XPLUSDT · Binance Spot"
+    },
+    "LUMIAUSDT": {
+      "ticker": "LUMIA",
+      "name": "Lumia",
+      "glyph": "L",
+      "description": "Lumia · LUMIAUSDT · Binance Spot"
+    },
+    "QNTUSDT": {
+      "ticker": "QNT",
+      "name": "Quant",
+      "glyph": "Q",
+      "description": "Quant · QNTUSDT · Binance Spot"
+    },
+    "INJUSDT": {
+      "ticker": "INJ",
+      "name": "Injective",
       "glyph": "I",
-      "description": "Initia · INIT/USDT · Binance Spot"
+      "description": "Injective · INJUSDT · Binance Spot"
+    },
+    "XLMUSDT": {
+      "ticker": "XLM",
+      "name": "Stellar",
+      "glyph": "X",
+      "description": "Stellar · XLMUSDT · Binance Spot"
     }
   },
   "similar_assets": {
     "BTCUSDT": [],
+    "ETHUSDT": [],
+    "SOLUSDT": [
+      "NEARUSDT"
+    ],
+    "ZECUSDT": [],
+    "XRPUSDT": [],
+    "BNBUSDT": [],
     "NEARUSDT": [
       "SOLUSDT"
     ],
-    "SOLUSDT": [
-      "NEARUSDT"
-    ]
+    "EDENUSDT": [],
+    "STRKUSDT": [],
+    "HYPEUSDT": [],
+    "DOGEUSDT": [],
+    "ENAUSDT": [],
+    "TRXUSDT": [],
+    "PEPEUSDT": [],
+    "LTCUSDT": [],
+    "UNIUSDT": [],
+    "TAOUSDT": [],
+    "ARKUSDT": [],
+    "LINKUSDT": [],
+    "SUIUSDT": [],
+    "ADAUSDT": [],
+    "TRUMPUSDT": [],
+    "FRAXUSDT": [],
+    "WLDUSDT": [],
+    "PUMPUSDT": [],
+    "CFGUSDT": [],
+    "AAVEUSDT": [],
+    "ALGOUSDT": [],
+    "INITUSDT": [],
+    "ASTERUSDT": [],
+    "BANKUSDT": [],
+    "MIRAUSDT": [],
+    "MEMEUSDT": [],
+    "AVAXUSDT": [],
+    "ARBUSDT": [],
+    "OPGUSDT": [],
+    "ATUSDT": [],
+    "XPLUSDT": [],
+    "LUMIAUSDT": [],
+    "QNTUSDT": [],
+    "INJUSDT": [],
+    "XLMUSDT": []
   }
 }

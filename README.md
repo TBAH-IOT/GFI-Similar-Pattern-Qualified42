@@ -1,32 +1,35 @@
-# GFI Similar Pattern · Top 30
+# GFI Similar Pattern · 42 coin × 3 khung
 
-Chọn một coin để mở khung có pattern được ưu tiên trong **15m, 1h, 4h**. Gạch vàng cho biết khung đã chọn. Nếu bạn đang xem khung khác, bấm nút **Pattern ↗** để chuyển tới mẫu. Khung 1D chỉ hiển thị giá.
+**42 coin có kết quả riêng trên cả 15m, 1h và 4h, đủ 126 cặp.** Khi đổi coin, giao diện giữ khung bạn đang xem và vẽ mẫu thuộc đúng coin, đúng khung. Gạch vàng đánh dấu mẫu đang mở, gạch xám đánh dấu mẫu lịch sử đã đóng. Khung 1D chỉ có giá.
 
-## Chạy bản Top 30
+## Chạy bản 42 coin
 
 ```sh
 python -m pip install -r requirements-lock.txt
 python tools/audit_coverage.py --check
-python demo_server.py --liquid --port 8767 --open
+python demo_server.py --port 8767 --open
 ```
 
-Trên Windows, sau khi cài thư viện, có thể mở **START_TOP30.cmd**. Thử [BTC tự chọn khung](http://127.0.0.1:8767/?symbol=BTCUSDT) hoặc [ETH tự chọn khung](http://127.0.0.1:8767/?symbol=ETHUSDT). Để xem giá trực tiếp, chạy `python server.py --port 8765 --open`. Danh sách coin cố định theo lần chọn, dữ liệu nến live cập nhật theo từng khung.
+Trên Windows, sau khi cài thư viện, có thể mở **START_TOP42.cmd**. Thử [BTC 15m](http://127.0.0.1:8767/?symbol=BTCUSDT&tf=15m), [BTC 1h](http://127.0.0.1:8767/?symbol=BTCUSDT&tf=1h), [BTC 4h](http://127.0.0.1:8767/?symbol=BTCUSDT&tf=4h). Chạy `python server.py --port 8765 --open` để xem dữ liệu Binance trực tiếp.
 
-## Kết quả quét lúc 12 giờ 04 ngày 16/12/2026, giờ Việt Nam
+## Kết quả quét lúc 12 giờ 26 ngày 16/12/2026, giờ Việt Nam
 
-**30/30 coin có mẫu tham khảo đang mở.** BTC khớp Pennant Bearish trên 4h với điểm hình dạng 96,135%. Bảng đếm một lựa chọn cho mỗi coin. Kết quả có thể đổi sau mỗi nến đóng.
+**126/126 cặp có kết quả hiển thị, gồm 118 mẫu tham khảo đang mở và 8 pattern đã được nhận diện trong lịch sử, hiện đã đóng.** Kết quả có thể đổi sau mỗi nến đóng.
 
-| Khung được chọn | Số coin |
-|---|---:|
-| 15m | 11 |
-| 1h | 6 |
-| 4h | 13 |
+| Khung | Cặp có kết quả | Mẫu tham khảo đang mở | Pattern lịch sử đã đóng |
+|---|---:|---:|---:|
+| 15m | 42/42 | 42 | 0 |
+| 1h | 42/42 | 38 | 4 |
+| 4h | 42/42 | 38 | 4 |
+| Tổng | **126/126** | **118** | **8** |
 
-[Kết quả từng coin](demo-data/liquid/coverage.json) · [Khối lượng và thời điểm xếp hạng](demo-data/liquid/ranking.json) · [Cách chọn và tích hợp API](docs/INTEGRATION-VI.md)
+Tám cặp dùng pattern lịch sử là EDEN 1h, LTC 1h, ARK 1h và 4h, FRAX 1h và 4h, CFG 4h, AT 4h. Cả 126 cặp đều có pattern qua ngưỡng nhận diện từ 85% trở lên. Snapshot không cần dùng nearest shape. Giao diện ghi rõ tám mẫu lịch sử đã đóng.
 
-Chọn 30 cặp USDT đang giao dịch trên Binance Spot theo [khối lượng quy đổi 24 giờ](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints) giảm dần, loại stablecoin, sản phẩm gắn với cổ phiếu, quỹ và vàng. File xếp hạng lưu danh sách loại trừ tại lần lấy dữ liệu. Mỗi coin có tối đa 1.000 nến đóng mỗi khung intraday và tối đa 100 nến ngày trong `demo-data/liquid/`.
+[Kết quả từng cặp](demo-data/liquid/coverage.json) · [Xếp hạng khối lượng](demo-data/liquid/ranking.json) · [Đối chiếu 10 câu hỏi audit](docs/DETECTION-AUDIT-VI.md) · [Tích hợp API](docs/INTEGRATION-VI.md)
 
-**Giới hạn kiểm định.** Lệnh `--liquid` dùng cùng đợt lấy dữ liệu cho cả 30 coin và chỉ kiểm tra nhận diện hình dạng. Cả 30 mẫu đều là `reference_only`, không phát lệnh, cảnh báo hay dự báo. Số liệu này không đo tỷ lệ thắng hoặc số cấu hình đạt OOS. Chưa chạy lại kiểm định OOS cho 27 coin mới. Service live giữ baseline BTC và registry NEAR/SOL. Các mẫu đã kiểm định và đường dự báo cũ vẫn có trong bộ V41 bên dưới.
+Chọn 42 cặp USDT đang giao dịch trên Binance Spot theo [khối lượng quy đổi 24 giờ](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints) giảm dần, loại stablecoin, tiền pháp định, sản phẩm cổ phiếu, quỹ và vàng theo danh sách khai báo trong file xếp hạng. Mỗi coin có tối đa 1.000 nến đóng mỗi khung intraday và 100 nến ngày. Cập nhật dữ liệu bằng `python tools/refresh_liquid.py --count 42`, rồi tạo lại báo cáo và checksum trước khi đóng gói.
+
+**Giới hạn kiểm định.** Cả 126 lựa chọn trong snapshot là `reference_only`, có `actionable=false` và `prediction=null`. Coverage này không đo số cấu hình đạt OOS. Chưa có kiểm định OOS riêng cho 39 coin ngoài BTC, NEAR và SOL. Mẫu phát hiện thật có thể hết hạn hoặc chạm biên sau nến mới. Khi dữ liệu lỗi, phẳng hoặc chưa đủ, API báo thiếu dữ liệu.
 
 ## Bộ V41 gốc và chế độ tương thích
 
@@ -38,7 +41,7 @@ Source, model, dữ liệu đã quét và giao diện tham chiếu để tích h
 2. Chạy `python tools/preflight.py` và `python tools/verify_bundle.py` để kiểm tra file và SHA256.
 3. Cài `python -m pip install -r requirements-lock.txt`, rồi xem demo offline: `python demo_server.py --port 8767`, mở `http://127.0.0.1:8767/?v=41&symbol=BTCUSDT&tf=1h`.
 
-Khi bỏ `--liquid`, demo dùng snapshot V41 gốc cho BTC/NEAR/SOL và bộ Top 30 cho 27 mã còn lại. Mốc thời gian của hai bộ khác nhau. Muốn so sánh 30 mã cùng lúc, hãy dùng `--liquid`. Dữ liệu demo luôn là ảnh chụp lịch sử.
+Chế độ mặc định và `--liquid` dùng snapshot đồng bộ 42 coin. Dùng `--legacy` để xem snapshot V41 gốc của BTC, NEAR và SOL. Mốc thời gian của hai bộ khác nhau. Dữ liệu demo luôn là ảnh chụp lịch sử.
 
 ## Chạy service realtime tham chiếu
 

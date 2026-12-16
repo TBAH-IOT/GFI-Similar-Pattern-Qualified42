@@ -64,6 +64,18 @@ def snapshot_choice(symbol):
     return intraday.choose(symbol, frames)
 
 
+@lru_cache(maxsize=128)
+def snapshot_choices(symbol):
+    frames = {}
+    for tf in intraday.FRAMES:
+        try:
+            data = dataset(symbol, tf)
+        except ValueError:
+            continue
+        frames[tf] = data['candles'], data['signals'], data['server_time']
+    return intraday.choose_each(symbol, frames)
+
+
 def view_dataset(symbol, tf, view):
     """Return an isolated snapshot with the requested occurrence policy."""
     data = copy.deepcopy(dataset(symbol, tf))
@@ -71,7 +83,7 @@ def view_dataset(symbol, tf, view):
         service = V40_HORIZON if view == 'v40' else V39_HORIZON
         service.observe(symbol, tf, data.get('candles', []))
         data['signals'] = [service.extend(signal, symbol, tf) for signal in data.get('signals', [])]
-    return intraday.present(data, snapshot_choice(symbol)) if tf in intraday.FRAMES else data
+    return intraday.present(data, snapshot_choices(symbol)) if tf in intraday.FRAMES else data
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT/'static'),**kwargs)
@@ -106,14 +118,14 @@ class Handler(SimpleHTTPRequestHandler):
                 params=parse_qs(route.query);symbol=params.get('symbol',['BTCUSDT'])[0].upper();tf=params.get('tf',['1h'])[0]
                 if symbol not in catalog['assets']: raise ValueError('Coin không hợp lệ.')
                 if route.path == '/api/coverage':
-                    return self.json_response(intraday.summary(symbol, snapshot_choice(symbol)))
+                    return self.json_response(intraday.coverage_report(symbol, snapshot_choices(symbol)))
                 if tf == 'auto' and route.path in ('/api/market', '/api/patterns'):
                     tf = (snapshot_choice(symbol) or {}).get('tf', '1h')
                 if tf not in [*intraday.FRAMES,'1d']: raise ValueError('Khung không hợp lệ.')
                 view=params.get('view',['v39'])[0]
                 data=view_dataset(symbol,tf,view)
                 if route.path=='/api/market': result=data
-                elif route.path=='/api/patterns': result={key:data[key] for key in ['symbol','timeframe','signals','server_time','source','pipeline','mode','coverage'] if key in data}
+                elif route.path=='/api/patterns': result={key:data[key] for key in ['symbol','timeframe','signals','server_time','source','pipeline','mode','coverage','coverage_by_timeframe'] if key in data}
                 elif route.path=='/api/tick': result={**{key:data[key] for key in ['symbol','timeframe','last','change_24h','high_24h','low_24h','volume_24h','updated_at','source','mode']},'candles':data['candles'][-3:]}
                 else: self.send_error(404);return
             self.json_response(result)
@@ -124,9 +136,11 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--host',default='127.0.0.1');parser.add_argument('--port',type=int,default=8767);parser.add_argument('--open',action='store_true')
-    parser.add_argument('--liquid',action='store_true',help='Use the same top-30 snapshot for all coins including BTC, NEAR and SOL')
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument('--liquid',action='store_true',help='Use the synchronized 42-coin snapshot (default)')
+    group.add_argument('--legacy',action='store_true',help='Use the original V41 snapshots for BTC, NEAR and SOL')
     args=parser.parse_args()
-    LIQUID_ONLY = args.liquid
+    LIQUID_ONLY = not args.legacy
     address=f'http://{args.host}:{args.port}'
     httpd=ThreadingHTTPServer((args.host,args.port),Handler)
     print(f'GFI pre-scanned snapshot demo: {address}',flush=True)

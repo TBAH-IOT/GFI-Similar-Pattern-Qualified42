@@ -869,7 +869,7 @@ def run_pipeline(tf, symbol):
         PIPELINE_STOP.wait(3)
 
 
-def live_choice(symbol):
+def live_choices(symbol):
     """Read other frames once per candle. Allow partial upstream availability."""
     now_ms = exchange_time()
     frames = {}
@@ -889,7 +889,7 @@ def live_choice(symbol):
         if key in RESEARCH_MARKETS and pipeline_status(tf, now_ms, symbol)['status'] in ('live','no_qualified_patterns'):
             signals = _base_live_signals(tf, bars, symbol)
         frames[tf] = bars, signals, now_ms
-    return intraday.choose(symbol, frames)
+    return intraday.choose_each(symbol, frames)
 
 
 def live_market(tf, params, symbol="BTCUSDT"):
@@ -935,12 +935,12 @@ class Handler(SimpleHTTPRequestHandler):
                 if symbol not in ASSETS:
                     raise ValueError("Coin chưa đăng ký trong assets.json.")
                 if route.path == "/api/coverage":
-                    return self.json_response(intraday.summary(symbol, live_choice(symbol)))
-                choice = None
+                    return self.json_response(intraday.coverage_report(symbol, live_choices(symbol)))
+                choices = {}
                 if route.path in ("/api/market", "/api/patterns") and tf in (*PATTERN_TIMEFRAMES, "auto"):
-                    choice = live_choice(symbol)
+                    choices = live_choices(symbol)
                     if tf == "auto":
-                        tf = (choice or {}).get("tf", "1h")
+                        tf = "1h"
                 if tf not in SECONDS:
                     raise ValueError("Chỉ hỗ trợ 15m, 1h, 4h và 1d.")
                 if tf not in ASSET_FRAMES[symbol]:
@@ -950,7 +950,7 @@ class Handler(SimpleHTTPRequestHandler):
                 elif route.path == "/api/horizon":
                     data = HORIZON_SERVICE.report
                 elif route.path == "/api/market":
-                    data = intraday.present(live_market(tf, params, symbol), choice)
+                    data = intraday.present(live_market(tf, params, symbol), choices)
                 elif route.path == "/api/tick":
                     data = live_tick(tf, symbol)
                 elif route.path == "/api/patterns":
@@ -960,7 +960,7 @@ class Handler(SimpleHTTPRequestHandler):
                             include_paths=view in {"v34", "v38", "v39", "v40"}, adaptive=view == "v38",
                             v41=view == "v40"), "server_time": now_ms, "source": "Binance Spot",
                             "pipeline": pipeline_status(tf, now_ms, symbol)}
-                    data = intraday.present(data, choice)
+                    data = intraday.present(data, choices)
                 elif route.path == "/api/archive":
                     if symbol != "BTCUSDT" or tf not in ("15m","1h","4h"):
                         raise ValueError("Kho CSV cũ chỉ có BTC; NEAR dùng nguồn trực tiếp.")

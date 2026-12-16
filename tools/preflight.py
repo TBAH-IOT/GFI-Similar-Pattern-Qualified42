@@ -43,7 +43,9 @@ REQUIRED = (
     'tests/test_v41_contract.py',
     'intraday.py', 'tools/audit_coverage.py', 'tests/test_intraday.py',
     'demo-data/liquid/ranking.json', 'demo-data/liquid/coverage.json',
-    'START_TOP30.cmd',
+    'START_TOP42.cmd', 'tools/refresh_liquid.py', 'tools/diagnose_detection.py',
+    'tests/test_lifecycle_parity.py', 'docs/DETECTION-AUDIT-VI.md',
+    'demo-data/liquid/detection-diagnostics.json',
 )
 
 def digest(path):
@@ -116,7 +118,7 @@ def audit(root, runtime=False):
     assets = json.loads((root / 'assets.json').read_text(encoding='utf-8'))['assets']
     assert all(symbol in assets for symbol in SYMBOLS)
     ranked = json.loads((root/'demo-data/liquid/ranking.json').read_text(encoding='utf-8'))['markets']
-    assert len(ranked) == len({m['symbol'] for m in ranked}) == 30
+    assert len(ranked) == len({m['symbol'] for m in ranked}) == 42
     assert all(m['symbol'] in assets for m in ranked)
 
     patterns = path_rows = 0

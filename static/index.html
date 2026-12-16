@@ -8,13 +8,13 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23e8bd57'/%3E%3Cpath d='M22 11h-9l-4 5 4 5h9v-6h-7' fill='none' stroke='%23101317' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="reference.css?v=v40-r1">
-  <link rel="stylesheet" href="spotlight.css?v=intraday-1">
+  <link rel="stylesheet" href="spotlight.css?v=intraday42-1">
   <script defer src="vendor/lightweight-charts.js"></script>
     <script defer src="live-feed.js?v=v39-case-sigma-r1"></script>
     <script defer src="pattern-presentation.js?v=v39-case-sigma-r1"></script>
     <script defer src="forecast-native.js?v=v40-v39-native-10-floor-r3"></script>
     <script defer src="forecast-arrows.js?v=intraday-1"></script>
-    <script defer src="app.js?v=intraday-1"></script>
+    <script defer src="app.js?v=intraday42-1"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -66,7 +66,6 @@
         </div>
         <div class="chart-toolbar">
           <div class="timeframes" aria-label="Chọn khung nến"><button data-frame="15m">15m</button><button data-frame="1h" class="selected" aria-pressed="true">1h</button><button data-frame="4h">4h</button><button data-frame="1d">1D</button></div>
-          <button type="button" id="coverage-jump" hidden></button>
           <span class="toolbar-separator"></span>
           <button class="toolbar-button" id="ema-toggle" aria-label="EMA 20" aria-pressed="true"><svg><use href="#i-trend"/></svg><span>EMA 20</span></button>
           <button class="pattern-toggle" id="pattern-toggle" aria-pressed="true"><svg><use href="#i-layer"/></svg><span>Similar Pattern</span><span class="switch-mini"></span></button>
@@ -118,7 +117,7 @@
   <div class="dialog-heading"><span class="eyebrow gold">GFI / NGUỒN &amp; PHƯƠNG PHÁP</span><button class="icon-button" id="close-dialog" aria-label="Đóng thông tin"><svg><use href="#i-x"/></svg></button></div>
   <h2>Nguồn dữ liệu &amp; cách đọc chỉ số</h2>
   <div class="dialog-body">
-    <p>Chọn coin ở ô tìm kiếm để mở khung có pattern được ưu tiên. Gạch vàng đánh dấu khung được chọn trong 15m, 1h và 4h. Bạn vẫn có thể đổi khung thủ công. Khung 1D chỉ hiển thị giá. Chế độ snapshot dùng dữ liệu đã lưu theo giờ UTC.</p>
+    <p>42 coin có kết quả riêng trên cả ba khung 15m, 1h và 4h. Chọn coin và khung để xem mẫu tương ứng. Gạch vàng đánh dấu mẫu đang mở, gạch xám đánh dấu pattern lịch sử đã đóng, gạch đứt cho biết hình dạng gần nhất chưa xác nhận. Khi đổi coin, khung bạn đang xem được giữ lại. Khung 1D chỉ hiển thị giá.</p>
     <h3>Thư viện và kiểm định</h3>
     <p>BTC 15m/1h/4h giữ nguyên cấu hình đã chốt. Lượt nghiên cứu mới dành cho NEAR/SOL: 78 định nghĩa mô hình giá đều có bộ tìm tự động, gồm đủ 25 template gốc. Khung 1W đã bỏ khỏi pipeline để tập trung dữ liệu vào bốn khung có tính thực dụng hơn. Không chạy mẫu nến Nhật hoặc harmonic. Xem <a href="library.html">thư viện mô hình giá</a> để tra hình dạng, nguồn và quy tắc nhận diện.</p>
     <p>20% đầu của lịch sử chỉ đo biến động và nhiễu giá để điều chỉnh tham số phụ thuộc coin, rồi khóa lại. Toàn bộ 80% còn lại kiểm định mọi cấu hình áp dụng được; ngưỡng similarity cố định 0,85. Không chọn detector hay similarity bằng accuracy; chỉ có nấc sàn số mẫu riêng từng coin–khung được chọn sau lượt test để phục vụ coverage, nên kết quả này mang tính thăm dò. Cấu hình được lưu trước khi tính kết quả; mốc test không tự dịch khi thêm nến realtime. Lịch sử NEAR từng được xem ở các lượt trước; bằng chứng mới tiếp tục tích luỹ sau lúc kích hoạt.</p>
@@ -129,7 +128,7 @@
     <p>NEAR/SOL dùng tỷ lệ TP trước SL từ mốc kiểm định đã cố định để sàng lọc cấu hình. Độ khớp hình dạng là chỉ số khác. BTC 15m/1h/4h dùng cấu hình lịch sử đã chốt, không tính lại theo coin khác; không dùng similarity làm xác suất thắng. Pattern search 1D hiện tạm dừng.</p>
     <p>Inverse được kiểm định bằng lệnh ngược chiều thực tế, với cùng TP/SL đối xứng. Không lấy 100% trừ accuracy: hết hạn hoặc cùng nến chạm cả hai mức có thể khiến cả hai chiều đều không thắng. Inverse vẫn phải đạt &gt;55% và đủ số mẫu tối thiểu của từng khung.</p>
     <h3>Luồng realtime</h3>
-    <p>Khi cả ba khung thiếu pattern đang mở, hệ thống tìm mẫu tham khảo còn hiệu lực từ nến đã đóng, với độ khớp tối thiểu 85%. Nếu bộ quét không có kết quả, nhãn “Mẫu gần nhất” chỉ so sánh đường giá với thư viện. Hai loại này không phát cảnh báo giao dịch và không có dự báo. Điểm khớp 100% ở mẫu theo quy tắc chỉ cho biết các điều kiện hình học đều đúng.</p>
+    <p>Mỗi coin và khung được xét độc lập. Hệ thống ưu tiên mẫu đang mở, sau đó đến pattern đã nhận diện trong lịch sử, với điểm hình dạng tối thiểu 85%. Pattern lịch sử được ghi rõ đã đóng. Nếu vẫn thiếu, nhãn “Mẫu gần nhất” so sánh đường giá với thư viện và giữ điểm khớp thực tế. Các mẫu tham khảo không phát cảnh báo giao dịch và không có dự báo. Điểm khớp 100% ở mẫu theo quy tắc cho biết các điều kiện hình học đều đúng.</p>
     <p>Chart lịch sử hai tháng được dựng lại với model hiện hành; không phải mọi pattern lúc đó đều đã là tín hiệu có thể giao dịch. Chấm trắng và đường ngang đánh dấu Entry; các nhãn giá TP/SL là mức tham chiếu R:R 1:1. V41 chỉ vẽ hai mũi tên PATH từ đường lịch sử đại diện, không hiển thị nến dự báo mờ. Độ đậm hướng chính theo accuracy cấu hình, tách biệt độ khớp hình dạng và xác suất tăng/giảm. Bản V34 cũ có nến rỗng và nét đứt, chỉ dùng khi mở phiên bản đó. Các thẻ tin tức/on-chain/cộng đồng là dữ liệu mẫu để xem bố cục.</p>
   </div>
 </dialog>

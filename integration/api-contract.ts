@@ -12,7 +12,7 @@ export interface PatternSignal {
   detected_at:number; available_at:number; entry:number|null; tp:number|null; sl:number|null;
   points:Array<{time:number;value:number}>;
   status:'PENDING'|'OPEN'|'TP'|'SL'|'EXPIRED'|'AMBIGUOUS'|'REFERENCE';
-  coverage_kind?:'scanner_reference'|'nearest_shape'; bars_since_detection?:number;
+  coverage_kind?:'scanner_reference'|'historical_reference'|'nearest_shape'; bars_since_detection?:number;
   actionable:boolean; reference_only?:boolean; bootstrap_snapshot?:boolean; statistics_as_of?:number;
   configured_win_rate?:number|null; validation_samples?:number|null; minimum_samples?:number;
   occurrence_aliases?:string[]; occurrence_revisions?:number; last_seen_at?:number;
@@ -23,15 +23,20 @@ export interface PatternSignal {
 }
 export interface IntradayCoverage {
   symbol:string; timeframe:Exclude<Timeframe, '1d'>|null; id:string|null;
-  kind:'native'|'scanner_reference'|'nearest_shape'|'unavailable';
-  active:boolean; reference_only:boolean; name?:string; similarity?:number; available_at?:number;
+  kind:'native'|'scanner_reference'|'historical_reference'|'nearest_shape'|'unavailable';
+  detected:boolean; active:boolean; reference_only:boolean; name?:string; similarity?:number; available_at?:number;
 }
 export interface MarketResponse {
   coverage?:IntradayCoverage;
+  coverage_by_timeframe?:Record<Exclude<Timeframe, '1d'>, IntradayCoverage>;
   symbol:string;timeframe:Timeframe;mode:'live'|'snapshot';source:'Binance Spot';
   server_time:number;updated_at:number;last:number;change_24h:number;
   candles:Candle[];signals:PatternSignal[];pipeline:{status:string;[key:string]:unknown};
   snapshot_as_of?:number;
+}
+export interface CoverageResponse {
+  symbol:string; expected_pairs:3; covered_pairs:number; detected_pairs:number; active_pairs:number;
+  frames:Record<Exclude<Timeframe, '1d'>, IntradayCoverage>;
 }
 // Seconds: Candle.time, signal timestamps, source_time. Milliseconds:
 // server_time, updated_at, statistics_as_of, snapshot_as_of.

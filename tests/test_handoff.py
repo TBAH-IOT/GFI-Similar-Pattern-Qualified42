@@ -95,10 +95,10 @@ with tempfile.TemporaryDirectory(dir=ROOT/'tests',prefix='tmp-handoff-') as dire
     root=Path(directory)
     for name in ['assets.json','research-settings.json']:(root/name).write_bytes((ROOT/name).read_bytes())
     before=json.loads((root/'assets.json').read_text(encoding='utf-8'))['assets']['BTCUSDT']
-    module.register(root,'AVAXUSDT','Avalanche','A',['SOLUSDT'])
+    module.register(root,'GFIQAUSDT','QA fixture','Q',['SOLUSDT'])
     after=json.loads((root/'assets.json').read_text(encoding='utf-8'))
-    assert after['assets']['BTCUSDT']==before and 'AVAXUSDT' in after['assets']
-    assert 'AVAXUSDT' in json.loads((root/'research-settings.json').read_text())['symbols']
+    assert after['assets']['BTCUSDT']==before and 'GFIQAUSDT' in after['assets']
+    assert 'GFIQAUSDT' in json.loads((root/'research-settings.json').read_text())['symbols']
 
 html=(ROOT/'static/index.html').read_text(encoding='utf-8')
 assert 'id="signal-history"' not in html and 'class="page-foot"' not in html

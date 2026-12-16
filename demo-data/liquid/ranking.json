@@ -1,175 +1,287 @@
 {
   "source": "https://data-api.binance.vision/api/v3/ticker/24hr",
-  "as_of_ms": 1797397478653,
+  "as_of_ms": 1797398780729,
+  "count": 42,
   "excluded_bases": [
-    "USDC",
-    "USD1",
-    "NVDAB",
-    "SOXLB",
-    "RLUSD",
-    "U",
+    "AEUR",
     "ANTB",
-    "SPCXB",
-    "RWUSD",
-    "MSTRB",
     "CRCLB",
+    "DAI",
+    "EUR",
+    "EURI",
+    "EWYB",
     "FDUSD",
-    "SNDKB",
-    "SOXSB",
-    "XAUT",
+    "GOOGLB",
+    "KORUB",
+    "MSTRB",
+    "MUB",
+    "NVDAB",
     "PAXG",
-    "MUB"
+    "QQQB",
+    "RLUSD",
+    "RWUSD",
+    "SNDKB",
+    "SNXXB",
+    "SOXLB",
+    "SOXSB",
+    "SPCXB",
+    "TUSD",
+    "U",
+    "USD1",
+    "USDC",
+    "USDD",
+    "USDE",
+    "USDP",
+    "XAUT"
   ],
+  "exclusions": {
+    "stablecoin_or_fiat": [
+      "USDC",
+      "USD1",
+      "RLUSD",
+      "U",
+      "RWUSD",
+      "FDUSD",
+      "EUR",
+      "TUSD",
+      "USDP",
+      "DAI",
+      "USDE",
+      "USDD",
+      "AEUR",
+      "EURI"
+    ],
+    "tokenized_stock_or_fund": [
+      "NVDAB",
+      "SOXLB",
+      "ANTB",
+      "SPCXB",
+      "MSTRB",
+      "CRCLB",
+      "SNDKB",
+      "SOXSB",
+      "MUB",
+      "EWYB",
+      "KORUB",
+      "GOOGLB",
+      "QQQB",
+      "SNXXB"
+    ],
+    "gold": [
+      "XAUT",
+      "PAXG"
+    ]
+  },
   "markets": [
     {
       "symbol": "BTCUSDT",
-      "quoteVolume": "1797216499.48923070",
-      "closeTime": 1797397483008
+      "quoteVolume": "1779085683.92568470",
+      "closeTime": 1797398794001
     },
     {
       "symbol": "ETHUSDT",
-      "quoteVolume": "497491397.37701400",
-      "closeTime": 1797397483010
+      "quoteVolume": "498870932.73148000",
+      "closeTime": 1797398794002
     },
     {
       "symbol": "SOLUSDT",
-      "quoteVolume": "216036553.94030000",
-      "closeTime": 1797397482786
+      "quoteVolume": "214333225.79397000",
+      "closeTime": 1797398794205
     },
     {
       "symbol": "ZECUSDT",
-      "quoteVolume": "125737904.75257000",
-      "closeTime": 1797397482463
+      "quoteVolume": "126475927.61327000",
+      "closeTime": 1797398794438
     },
     {
       "symbol": "XRPUSDT",
-      "quoteVolume": "86362161.40997000",
-      "closeTime": 1797397482312
+      "quoteVolume": "85349927.91747000",
+      "closeTime": 1797398794308
     },
     {
       "symbol": "BNBUSDT",
-      "quoteVolume": "70205007.05688000",
-      "closeTime": 1797397483097
+      "quoteVolume": "69677838.13146000",
+      "closeTime": 1797398794009
     },
     {
       "symbol": "NEARUSDT",
-      "quoteVolume": "62379208.82000000",
-      "closeTime": 1797397483112
+      "quoteVolume": "62236564.07590000",
+      "closeTime": 1797398794112
     },
     {
       "symbol": "EDENUSDT",
-      "quoteVolume": "46102353.62875000",
-      "closeTime": 1797397482341
+      "quoteVolume": "45906487.95259400",
+      "closeTime": 1797398794333
     },
     {
       "symbol": "STRKUSDT",
-      "quoteVolume": "43685022.61441450",
-      "closeTime": 1797397481502
+      "quoteVolume": "43642120.75161680",
+      "closeTime": 1797398794302
     },
     {
       "symbol": "HYPEUSDT",
-      "quoteVolume": "38925226.52335000",
-      "closeTime": 1797397482683
+      "quoteVolume": "38569265.47093000",
+      "closeTime": 1797398794615
     },
     {
       "symbol": "DOGEUSDT",
-      "quoteVolume": "37823510.73006000",
-      "closeTime": 1797397481528
+      "quoteVolume": "37649461.83623000",
+      "closeTime": 1797398791357
     },
     {
       "symbol": "ENAUSDT",
-      "quoteVolume": "34137099.36102900",
-      "closeTime": 1797397482291
+      "quoteVolume": "34180895.22777000",
+      "closeTime": 1797398794251
     },
     {
       "symbol": "TRXUSDT",
-      "quoteVolume": "32419602.76952000",
-      "closeTime": 1797397480840
+      "quoteVolume": "32389389.91067000",
+      "closeTime": 1797398792284
     },
     {
       "symbol": "PEPEUSDT",
-      "quoteVolume": "24066152.09844338",
-      "closeTime": 1797397481962
+      "quoteVolume": "23704106.82468554",
+      "closeTime": 1797398793209
     },
     {
       "symbol": "LTCUSDT",
-      "quoteVolume": "23730461.55756000",
-      "closeTime": 1797397482137
+      "quoteVolume": "23587165.38241000",
+      "closeTime": 1797398794128
     },
     {
       "symbol": "UNIUSDT",
-      "quoteVolume": "19004737.36305000",
-      "closeTime": 1797397482893
+      "quoteVolume": "18888853.86387000",
+      "closeTime": 1797398794009
     },
     {
       "symbol": "TAOUSDT",
-      "quoteVolume": "18322111.99638000",
-      "closeTime": 1797397482332
+      "quoteVolume": "18302074.87366000",
+      "closeTime": 1797398794615
     },
     {
       "symbol": "ARKUSDT",
-      "quoteVolume": "15724523.03320000",
-      "closeTime": 1797397482297
+      "quoteVolume": "15771210.55150000",
+      "closeTime": 1797398793180
     },
     {
       "symbol": "LINKUSDT",
-      "quoteVolume": "15356720.09774000",
-      "closeTime": 1797397482432
-    },
-    {
-      "symbol": "ADAUSDT",
-      "quoteVolume": "14966259.50409000",
-      "closeTime": 1797397482270
+      "quoteVolume": "15345879.03203000",
+      "closeTime": 1797398794015
     },
     {
       "symbol": "SUIUSDT",
-      "quoteVolume": "14937396.80496000",
-      "closeTime": 1797397482079
+      "quoteVolume": "14983028.61369000",
+      "closeTime": 1797398794209
     },
     {
-      "symbol": "FRAXUSDT",
-      "quoteVolume": "11481646.26912000",
-      "closeTime": 1797397482455
+      "symbol": "ADAUSDT",
+      "quoteVolume": "14887786.98785000",
+      "closeTime": 1797398793966
     },
     {
       "symbol": "TRUMPUSDT",
-      "quoteVolume": "11332755.79052700",
-      "closeTime": 1797397478653
+      "quoteVolume": "11776666.42907400",
+      "closeTime": 1797398792167
+    },
+    {
+      "symbol": "FRAXUSDT",
+      "quoteVolume": "11591048.90403000",
+      "closeTime": 1797398794491
     },
     {
       "symbol": "WLDUSDT",
-      "quoteVolume": "10897434.66824000",
-      "closeTime": 1797397481132
+      "quoteVolume": "10909090.15989000",
+      "closeTime": 1797398793557
     },
     {
       "symbol": "PUMPUSDT",
-      "quoteVolume": "10601794.41484600",
-      "closeTime": 1797397482279
+      "quoteVolume": "10788796.91753800",
+      "closeTime": 1797398791309
     },
     {
       "symbol": "CFGUSDT",
-      "quoteVolume": "10502004.48375000",
-      "closeTime": 1797397481031
+      "quoteVolume": "10491924.83680000",
+      "closeTime": 1797398780729
     },
     {
       "symbol": "AAVEUSDT",
-      "quoteVolume": "9811054.10621000",
-      "closeTime": 1797397482647
+      "quoteVolume": "9642188.07237000",
+      "closeTime": 1797398792706
     },
     {
       "symbol": "ALGOUSDT",
-      "quoteVolume": "9597868.15110000",
-      "closeTime": 1797397480573
-    },
-    {
-      "symbol": "ASTERUSDT",
-      "quoteVolume": "9292825.87551900",
-      "closeTime": 1797397482341
+      "quoteVolume": "9600694.06740000",
+      "closeTime": 1797398794330
     },
     {
       "symbol": "INITUSDT",
-      "quoteVolume": "9114944.43277500",
-      "closeTime": 1797397483098
+      "quoteVolume": "9091340.91890500",
+      "closeTime": 1797398793019
+    },
+    {
+      "symbol": "ASTERUSDT",
+      "quoteVolume": "8825349.43027800",
+      "closeTime": 1797398781069
+    },
+    {
+      "symbol": "BANKUSDT",
+      "quoteVolume": "7699162.07539000",
+      "closeTime": 1797398792097
+    },
+    {
+      "symbol": "MIRAUSDT",
+      "quoteVolume": "7107372.27339400",
+      "closeTime": 1797398790997
+    },
+    {
+      "symbol": "MEMEUSDT",
+      "quoteVolume": "6804096.22916300",
+      "closeTime": 1797398794069
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "quoteVolume": "6779441.62432000",
+      "closeTime": 1797398786669
+    },
+    {
+      "symbol": "ARBUSDT",
+      "quoteVolume": "6401327.84209000",
+      "closeTime": 1797398793840
+    },
+    {
+      "symbol": "OPGUSDT",
+      "quoteVolume": "5884812.87362000",
+      "closeTime": 1797398793706
+    },
+    {
+      "symbol": "ATUSDT",
+      "quoteVolume": "5798242.47561000",
+      "closeTime": 1797398793528
+    },
+    {
+      "symbol": "XPLUSDT",
+      "quoteVolume": "5743531.69159500",
+      "closeTime": 1797398791783
+    },
+    {
+      "symbol": "LUMIAUSDT",
+      "quoteVolume": "5580235.22830400",
+      "closeTime": 1797398794161
+    },
+    {
+      "symbol": "QNTUSDT",
+      "quoteVolume": "5488968.38505000",
+      "closeTime": 1797398793524
+    },
+    {
+      "symbol": "INJUSDT",
+      "quoteVolume": "5330926.64968000",
+      "closeTime": 1797398788036
+    },
+    {
+      "symbol": "XLMUSDT",
+      "quoteVolume": "5245722.68560000",
+      "closeTime": 1797398793998
     }
   ]
 }
