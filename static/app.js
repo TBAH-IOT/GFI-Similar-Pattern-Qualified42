@@ -73,7 +73,7 @@
     { id: "demo-bnb-macro", ticker: "BNB", type: "Macro", typeClass: "macro", horizon: "Dài hạn", direction: "LONG", entry: 624, close: 575.33, pnl: -7.8, status: "SL", detected_at: Date.parse("2026-09-28T00:00:00Z") / 1000, is_demo: true },
   ];
   const historySignals = () => state.historyMode === "demo" ? demoSignals : (state.data?.signals || []);
-  const isLiveSignal = s => s.status==="OPEN" && (s.is_demo || s.actionable);
+  const isLiveSignal = s => s.status==="OPEN" && (s.is_demo || (s.actionable && !s.reference_only && state.data?.mode === "live"));
   // Never replace a missing historical win rate with the shape-match score.
   // The label explicitly attributes this upstream metric; it is not a new
   // calibrated probability of this individual prediction being correct.
@@ -92,7 +92,7 @@
 
   function updateSpotlightFocusButton() {
     const button = $("spotlight-focus");
-    button.hidden = !spotlightForecastMode || !state.patterns || !state.selected || !state.data;
+    button.hidden = !spotlightForecastMode || !state.patterns || !state.selected?.prediction || !state.data;
     button.setAttribute("aria-pressed", Boolean(spotlightSavedView));
     button.textContent = spotlightSavedView ? "↩ Tỉ lệ cũ" : "⊕ Phóng to";
   }
@@ -218,7 +218,7 @@
     return data;
   }
 
-  async function loadMarket({ preserve = false, keepViewport = false } = {}) {
+  async function loadMarket({ preserve = false, keepViewport = false, auto = false } = {}) {
     exitSpotlightFocus(false);
     const request = ++state.request;
     const savedRange = keepViewport ? chart.timeScale().getVisibleRange() : null;
@@ -228,10 +228,11 @@
     setProviderStatus("connecting");
     setLoading(true);
     try {
-      const query = new URLSearchParams({ symbol:state.symbol, tf: state.tf, view: forecastApiView });
+      const query = new URLSearchParams({ symbol:state.symbol, tf: auto ? "auto" : state.tf, view: forecastApiView });
       const data = await fetchJSON("/api/market?" + query);
       if (request !== state.request) return;
       if (!["live","snapshot"].includes(data.mode) || data.source !== "Binance Spot") throw new Error("Nguồn giá chưa sẵn sàng. Vui lòng khởi động lại demo.");
+      if (auto && data.symbol === state.symbol && patternTimeframes.has(data.timeframe)) state.tf = data.timeframe;
       if (data.symbol!==state.symbol || data.timeframe!==state.tf) throw new Error("Nguồn trả về sai coin hoặc khung nến.");
       data.signals=patternPresentation.timeline(data.signals).items.reverse();
       if (preserve && state.data?.symbol===data.symbol && state.data?.timeframe === data.timeframe && ["backfilling","catching_up"].includes(data.pipeline?.status) && !data.signals.length) data.signals = state.data.signals;
@@ -275,8 +276,8 @@
     $("chart-title").textContent = `${ticker()} / USDT · ${state.tf} · Binance`;
     $("history-loaded-label").textContent = `Đã tải ${historyDate(data.history_start)}–${historyDate(data.server_time / 1000)} · Kéo trái để xem`;
     const wholeHistory=document.querySelector('[data-range="3m"]');
-    wholeHistory.textContent='3M';
-    wholeHistory.title='Xem toàn bộ ba tháng đã tải';
+    wholeHistory.textContent='Tất cả';
+    wholeHistory.title='Xem toàn bộ nến đã tải';
     $("market-range-label").textContent = ` · ${ticker()}/USDT · ${dateTime(data.history_start)} — ${dateTime(data.server_time / 1000)} UTC`;
     $("dataset-note").title = `Binance Spot · ${ticker()}/USDT · Giá USDT · Từ ${dateTime(data.history_start)} UTC`;
     document.querySelectorAll("[data-frame]").forEach((button) => {
@@ -294,7 +295,7 @@
     } else resetRange();
     state.visibleRange = chart.timeScale().getVisibleRange();
     renderPattern();
-    if (spotlightForecastMode && !savedRange && state.selected) {
+    if (spotlightForecastMode && !savedRange && state.selected?.prediction) {
       const index=data.candles.findIndex(bar=>bar.time>=state.selected.available_at);
       if (index>=0) {
         const bars=Math.max(36,Math.min(62,Math.round(chart.timeScale().width()/12)));
@@ -337,7 +338,7 @@
     if (!state.data) return;
     const length = state.data.candles.length;
     state.selectionPinned = false;
-    state.selected = patternPresentation.timeline(state.data.signals).latest;
+    state.selected = patternPresentation.timeline(state.data.signals, state.data.coverage?.id).main;
     const firstTime = state.selected?.points[0].time;
     const firstIndex = firstTime ? state.data.candles.findIndex(bar => bar.time >= firstTime) : -1;
     const visibleBars = forecastCandleMode ? 72 : 180;
@@ -378,7 +379,7 @@
     // V34 and V35 both render the two optional forecast layers. Keep the
     // compact controls visible for either version, but remove them together
     // with Similar Pattern so the toolbar never shows inactive controls.
-    if (layerToggles) layerToggles.hidden = !forecastNativeCandleMode || !state.patterns || !patternTimeframes.has(state.tf);
+    if (layerToggles) layerToggles.hidden = !forecastNativeCandleMode || !state.patterns || !patternTimeframes.has(state.tf) || !state.selected?.prediction;
     if (overlay) {
       overlay.dataset.forecastLine = forecastLineVisible ? "on" : "off";
       overlay.dataset.forecastCandles = forecastCandleVisible ? "on" : "off";
@@ -707,7 +708,10 @@
     const horizonNote = $("forecast-horizon-note");
     if (horizonNote) horizonNote.hidden = true;
     if (nativeForecast) {
-      if (!patternTimeframes.has(state.tf) || !state.patterns || !signal) clearForecastVisuals();
+      if (!patternTimeframes.has(state.tf) || !state.patterns || !signal?.prediction) {
+        clearForecastVisuals();
+        updateForecastLayerVisibility();
+      }
       else {
         nativeForecast.show(signal, period[state.tf]);
         const preview = signal.prediction;
@@ -837,7 +841,7 @@
       updateNotification();
       return;
     }
-    const view = patternPresentation.timeline(state.data?.signals || [], state.selectionPinned ? state.selected?.id : null);
+    const view = patternPresentation.timeline(state.data?.signals || [], state.selectionPinned ? state.selected?.id : state.data?.coverage?.id);
     state.selected = view.main;
     state.patternView = view;
     updateSpotlightFocusButton();
@@ -861,22 +865,37 @@
     $("pattern-latest").disabled = view.main?.id === view.latest?.id;
     if (!signal) return;
     $("pattern-current-name").textContent = patternName(signal);
-    $("pattern-current-status").textContent = isLiveSignal(signal) ? "Đang mở" : "Lịch sử";
+    $("pattern-current-status").textContent = signal.coverage_kind === "nearest_shape" ? "Mẫu gần nhất" :
+      signal.reference_only ? "Tham khảo" : isLiveSignal(signal) ? "Đang mở" : "Lịch sử";
     $("pattern-current-status").classList.toggle("is-open", isLiveSignal(signal));
-    $("pattern-current-time").textContent = dateTime(signal.available_at) + " UTC";
+    $("pattern-current-time").textContent = dateTime(signal.available_at) + " UTC · " + signal.similarity.toFixed(1) + "% khớp";
     $("pattern-current-time").dateTime = new Date(signal.available_at * 1000).toISOString();
-    $("pattern-focus-button").title = `${patternName(signal)} · ${signal.method} · ${signal.direction} · ${statusName[signal.status]} · Bấm để định vị`;
+    $("pattern-focus-button").title = `${patternName(signal)} · ${signal.method} · ${signal.reference_only ? "Chỉ tham khảo" : statusName[signal.status]} · Bấm để định vị`;
     $("pattern-previous").title = view.older ? `Cũ hơn: ${patternName(view.older)} · ${dateTime(view.older.available_at)} UTC` : "Đã đến pattern đầu tiên";
     $("pattern-next").title = view.newer ? `Mới hơn: ${patternName(view.newer)} · ${dateTime(view.newer.available_at)} UTC` : "Đã đến pattern mới nhất";
     updateNotification();
   }
 
   function renderPipeline() {
+    const coverage = state.data?.coverage;
+    document.querySelectorAll("[data-frame]").forEach(button => {
+      const selected = coverage?.timeframe === button.dataset.frame;
+      button.classList.toggle("has-pattern", selected);
+      button.title = selected ? (coverage.reference_only ? "Pattern tham khảo" : "Pattern đang mở") : "";
+    });
+    const jump = $("coverage-jump");
+    jump.hidden = !coverage?.timeframe || state.tf === coverage.timeframe;
+    if (!jump.hidden) jump.textContent = (coverage.active ? "Pattern " : "Mẫu gần nhất ") + coverage.timeframe + " ↗";
     const meta = state.data?.pipeline;
     if (!meta) return;
     const ready = meta.status === "live";
     const labels = {snapshot:"Dữ liệu pattern đã quét · Demo snapshot",awaiting_validation:"Đang chờ kiểm định mô hình",no_qualified_patterns:`Chưa có pattern đạt >55% và đủ ${meta.minimum_samples??100} mẫu kiểm định`,backfilling:"Đang quét 2 tháng",catching_up:"Đang xét nến mới",error:"Quét bị gián đoạn",stale:"Đang nối lại bộ quét",live:"Đã quét đủ 2 tháng",disabled:"Pattern search 1D đang tạm dừng"};
     $("pipeline-status").dataset.status = meta.status;
+    if (meta.status === "snapshot" && !meta.expected_bars) {
+      $("pipeline-status").textContent = "Snapshot · " + (coverage?.timeframe ? "Mẫu tham khảo ở " + coverage.timeframe : "Chưa đủ dữ liệu");
+      $("pipeline-status").title = "Đối chiếu hình dạng theo nến đã đóng";
+      return;
+    }
     const cachedNote = state.data.signals.some(signal=>signal.bootstrap_snapshot) ? ' · Hiển thị lịch sử đã quét trong lúc đồng bộ thống kê' : '';
     $("pipeline-status").textContent = `${state.symbol==="BTCUSDT" && state.tf!=="1d"?"BTC baseline cố định · ":""}${labels[meta.status] || meta.status}${["awaiting_validation","no_qualified_patterns","disabled"].includes(meta.status)?"":` · ${meta.evaluated_bars.toLocaleString("en-US")} / ${meta.expected_bars.toLocaleString("en-US")} nến${ready ? " · Theo nến đóng" : ""}`}${meta.accuracy_anchor?" · Từ "+dateTime(meta.accuracy_anchor,true):""}${cachedNote}`;
     $("pipeline-status").title = meta.error || `${meta.scan_from ? dateTime(meta.scan_from) : ""} — ${meta.scan_to ? dateTime(meta.scan_to) : ""} UTC · ${state.data.signals.length} cấu trúc · ${meta.winner_observations || 0} lần khớp · Kiểm tra nguồn mỗi 3 giây`;
@@ -899,7 +918,7 @@
         <td><span class="signal-type type-${signal.typeClass || "quant"}" title="${signal.is_demo ? "Dữ liệu minh họa · " + esc(signal.type) : esc(patternName(signal)) + " · " + esc(signal.method)}">${esc(signal.type || "Pattern")}</span></td>
         <td><span title="${esc(signal.tf || signal.horizon)}">${esc(signal.horizon || signal.tf)}</span></td><td class="numeric">${money(signal.entry,signal.ticker)}</td><td class="numeric">${money(signal.close,signal.ticker)}</td>
         <td class="numeric ${signal.pnl == null ? "" : signal.pnl >= 0 ? "positive" : "negative"}">${pct(signal.pnl)}</td>
-        <td><span class="row-time">${isLiveSignal(signal) ? '<span class="live-tag">• LIVE</span>' : ""}${dateTime(signal.is_demo?signal.detected_at:signal.available_at)} UTC</span><span class="row-status" title="${signal.is_demo ? "Trạng thái mẫu, không phải giao dịch thực" : signal.reference_only ? "Độ tương đồng vượt 90% nhưng chưa qua bộ lọc accuracy/sample" : signal.backfilled?"Dựng lại bằng mô hình được chọn sau thời điểm dữ liệu":"Trạng thái tín hiệu sau khi mô hình kích hoạt"}">${signal.is_demo ? (signal.status === "OPEN" ? "Đang mở · mẫu" : "Đã đóng · mẫu") : signal.reference_only ? "Tham khảo · Similarity >90%" : (signal.backfilled?"LS nghiên cứu · ":"")+statusName[signal.status]}</span></td>
+        <td><span class="row-time">${isLiveSignal(signal) ? '<span class="live-tag">• LIVE</span>' : ""}${dateTime(signal.is_demo?signal.detected_at:signal.available_at)} UTC</span><span class="row-status" title="${signal.is_demo ? "Trạng thái mẫu, không phải giao dịch thực" : signal.reference_only ? "Mẫu tham khảo, không kích hoạt giao dịch" : signal.backfilled?"Dựng lại bằng mô hình được chọn sau thời điểm dữ liệu":"Trạng thái tín hiệu sau khi mô hình kích hoạt"}">${signal.is_demo ? (signal.status === "OPEN" ? "Đang mở · mẫu" : "Đã đóng · mẫu") : signal.reference_only ? "Chỉ tham khảo" : (signal.backfilled?"LS nghiên cứu · ":"")+statusName[signal.status]}</span></td>
         <td><button class="detail-button" data-signal="${esc(signal.id)}" aria-label="Chi tiết ${signal.is_demo ? esc(signal.ticker) + " " + esc(signal.type) : esc(patternName(signal))} ${dateTime(signal.is_demo?signal.detected_at:signal.available_at)}">Chi tiết ↗</button></td>
       </tr>`).join("") || `<tr><td colspan="8" class="empty-state">${state.filter==="open"?"Chưa có tín hiệu đang mở.":"Chưa có pattern được kích hoạt theo tiêu chí kiểm định."}</td></tr>`;
   }
@@ -1000,6 +1019,7 @@
       if (result.symbol!==symbol || result.timeframe!==tf) throw new Error("Sai nguồn pattern.");
       result.signals=patternPresentation.timeline(result.signals).items.reverse();
       state.data.pipeline = result.pipeline;
+      state.data.coverage = result.coverage;
       // A server reconnect may briefly return an empty bootstrap snapshot.
       // Keep the reader's selection until a complete scan is authoritative.
       if (["live","no_qualified_patterns","awaiting_validation"].includes(result.pipeline?.status) || result.signals.length) {
@@ -1017,7 +1037,7 @@
   }
 
   function observePatternNotifications(signals, serverTime) {
-    const fresh = notificationSession.observe(marketKey(), signals.filter(s=>s.actionable), serverTime, period[state.tf]);
+    const fresh = notificationSession.observe(marketKey(), signals.filter(s=>s.actionable && !s.reference_only && state.data?.mode === "live"), serverTime, period[state.tf]);
     const note = state.notifications[marketKey()] ||= {latestNew:null,unread:new Set()};
     if (fresh.length) {
       note.latestNew = fresh[0];
@@ -1045,16 +1065,17 @@
     if (!latest) return;
     $("notification-time").textContent = `${ticker()} · ${dateTime(latest.available_at)} UTC · ${latest.tf}`;
     $("notification-name").textContent = patternName(latest);
-    $("notification-direction").textContent = latest.direction === "LONG" ? "Hướng tăng · LONG" : "Hướng giảm · SHORT";
-    $("notification-direction").className = "notification-direction " + (latest.direction === "LONG" ? "positive" : "negative");
-    $("notification-pattern-status").textContent = latest.reference_only ? "Tham khảo · Similarity >90% · không kích hoạt" : isLiveSignal(latest) ? "Đang mở" : `${latest.backfilled?"Lịch sử dựng lại":"Lịch sử"} · ${statusName[latest.status]}`;
+    $("notification-direction").textContent = latest.coverage_kind ? "Đối chiếu hình dạng" : latest.direction === "LONG" ? "Hướng tăng · LONG" : "Hướng giảm · SHORT";
+    $("notification-direction").className = "notification-direction " + (latest.coverage_kind ? "" : latest.direction === "LONG" ? "positive" : "negative");
+    $("notification-pattern-status").textContent = latest.reference_only ? "Chỉ tham khảo · không kích hoạt" : isLiveSignal(latest) ? "Đang mở" : `${latest.backfilled?"Lịch sử dựng lại":"Lịch sử"} · ${statusName[latest.status]}`;
     $("notification-match-label").textContent = "Độ khớp hình dạng";
     const similarity = Number(latest.similarity);
     $("notification-similarity").textContent = Number.isFinite(similarity) ? `${similarity.toFixed(1)}%` : "—";
     const prediction=latest.prediction;
     $("notification-up-probability").textContent = prediction ? `${(Number(prediction.up_probability || 0) * 100).toFixed(0)}%` : "—";
     $("notification-down-probability").textContent = prediction ? `${(Number(prediction.down_probability || 0) * 100).toFixed(0)}%` : "—";
-    $("notification-evidence-note").textContent = latest.reference_only ? "Độ tương đồng vượt 90% nhưng cấu hình chưa đạt bộ lọc; chỉ dùng để quan sát hình dạng." : latest.accuracy_source==="frozen_btc"?"BTC sử dụng cấu hình chuẩn đã cố định, không được chọn lại.":`Đã quan sát từ ${dateTime(latest.accuracy_anchor)} UTC · ${latest.validation_samples || "—"} trường hợp đã kết thúc.`;
+    $("notification-evidence-note").textContent = latest.coverage_kind === "nearest_shape" ? "Đường giá gần nhất với mẫu trong thư viện. Bộ quét chưa xác nhận pattern đang mở." :
+      latest.reference_only ? "Mẫu tham khảo theo nến đóng. Độ khớp hình dạng không phải tỷ lệ thắng." : latest.accuracy_source==="frozen_btc"?"BTC sử dụng cấu hình chuẩn đã cố định, không được chọn lại.":`Đã quan sát từ ${dateTime(latest.accuracy_anchor)} UTC · ${latest.validation_samples || "—"} trường hợp đã kết thúc.`;
     $("notification-accuracy-note").textContent=prediction?`Xác suất tăng/giảm từ ${prediction.sample_count} trường hợp đã kết thúc; giá đích trên chart là mức TP/SL đối xứng 1:1 của setup hiện tại. Đây là thống kê lịch sử, không phải cam kết giá.`:"Chưa đủ trường hợp lịch sử để tính hai xác suất tăng/giảm.";
   }
 
@@ -1084,6 +1105,10 @@
     closeNotification();
     await loadMarket();
   }));
+  $("coverage-jump").addEventListener("click", () => {
+    const frame = state.data?.coverage?.timeframe;
+    if (patternTimeframes.has(frame)) document.querySelector('[data-frame="' + frame + '"]').click();
+  });
   $("ema-toggle").addEventListener("click", () => { state.ema = !state.ema; $("ema-toggle").setAttribute("aria-pressed", state.ema); emaSeries.applyOptions({ visible: state.ema }); });
   $("forecast-line-toggle").addEventListener("click", () => { forecastLineVisible = !forecastLineVisible; updateForecastLayerVisibility(); });
   $("forecast-candle-toggle").addEventListener("click", () => { if (spotlightForecastMode) return; forecastCandleVisible = !forecastCandleVisible; updateForecastLayerVisibility(); });
@@ -1161,7 +1186,7 @@
     $("search-result").hidden=true; $("coin-query").value="";
     if (symbol===state.symbol) return;
     state.symbol=symbol; state.limit=4; state.selected=null; state.followedPatternId=null; state.selectionPinned=false; state.data=null;
-    closeNotification(); renderAssetIdentity(); await loadMarket();
+    closeNotification(); renderAssetIdentity(); await loadMarket({auto:true});
   }
   const searchCoin = () => {
     const q=$("coin-query").value.trim().toLowerCase();
@@ -1192,21 +1217,25 @@
     feed = new window.GFILiveFeed({onCandle:applyCandle,onTicker:applyTicker,onStatus:setProviderStatus,onError:(error) => { $("dataset-note").title = "Binance Spot · " + error.message; }});
     document.addEventListener("visibilitychange", () => { if (!document.hidden && state.data) refreshPatterns(); });
     window.addEventListener("pagehide", () => { feed.stop(); clearInterval(patternPollTimer); });
-    // Start the requested market immediately from the built-in BTC/NEAR/SOL
-    // catalog. A slow catalog request must never leave the terminal stuck at
-    // “Đang kết nối” before the price/chart request can begin.
+    // A deep link to a new market must never briefly show BTC instead.
     const symbol=(initialQuery.get('symbol')||'BTCUSDT').toUpperCase();
-    if(supportedTickers.includes(symbol.replace(/USDT$/,''))) state.symbol=symbol;
-    if(Object.hasOwn(period,initialQuery.get('tf')))state.tf=initialQuery.get('tf');
-    renderAssetIdentity();
-    loadMarket();
+    const explicit = Object.hasOwn(period,initialQuery.get('tf'));
+    if (explicit) state.tf=initialQuery.get('tf');
+    const start = () => {
+      state.symbol=symbol;
+      renderAssetIdentity();
+      loadMarket({auto:!explicit});
+    };
+    const builtin = supportedTickers.some(t => t + "USDT" === symbol);
+    if (builtin) start();
     fetchJSON('/api/assets').then(catalog => {
       supportedTickers = Object.values(catalog.assets).map(asset=>asset.ticker);
       for (const asset of Object.values(catalog.assets)) coins[asset.ticker] = {name:asset.name,glyph:asset.glyph,className:'coin-'+asset.ticker.toLowerCase()};
-      // Catalog hydration is background-only. Re-running the identity reset
-      // after market data renders would put the visible price back to “—”.
-      if (!state.data) renderAssetIdentity();
-    }).catch(()=>{});
+      if (!builtin && !state.request) {
+        if (!Object.hasOwn(catalog.assets, symbol)) throw new Error("Coin chưa có trong danh sách.");
+        start();
+      }
+    }).catch(error=>{ if (!builtin && !state.request) setLoading(true,error.message); });
   }
   catch (error) { setLoading(true, error.message); }
 })();

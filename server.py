@@ -35,15 +35,28 @@ from horizon_forecast import HorizonService
 from occurrence_horizon_v40 import OccurrenceHorizonV40
 from expanding_pipeline import ExpandingPipeline as ValidatedPipeline
 from pipeline import PatternPipeline
+import intraday
 
 SECONDS = {"15m": 900, "1h": 3600, "4h": 14400, "1d": 86400}
-PATTERN_TIMEFRAMES = ("15m", "1h", "4h")
+PATTERN_TIMEFRAMES = intraday.FRAMES
 METHODS = ("EMA Peaks", "Pivot Window", "ZigZag Limit")
 BINANCE_BASE = "https://data-api.binance.vision"
 ASSET_CATALOG = json.loads((ROOT/'assets.json').read_text(encoding='utf-8'))
 ASSETS = ASSET_CATALOG['assets']
 SIMILAR_ASSETS = ASSET_CATALOG.get('similar_assets', {})
 ASSET_FRAMES={symbol:("15m","1h","4h","1d") for symbol in ASSETS}
+
+
+def research_markets():
+    # Only schedule replay for configured markets. ExpandingPipeline still
+    # checks the registry hashes and activation date before using any model.
+    path = ROOT / "runtime/research-registry.json"
+    markets = json.loads(path.read_text(encoding="utf-8"))["markets"] if path.exists() else {}
+    return {(s, tf) for s in ASSETS for tf in PATTERN_TIMEFRAMES
+            if s == "BTCUSDT" or f"{s}:{tf}" in markets}
+
+
+RESEARCH_MARKETS = research_markets()
 LIVE_CACHE = {}
 LIVE_LOCKS = {(symbol, tf): threading.RLock() for symbol in ASSETS for tf in SECONDS}
 UPSTREAM_CACHE = {}
@@ -288,8 +301,9 @@ def fetch_history(tf, now_ms, start_ms, symbol="BTCUSDT"):
         pages = list(executor.map(page, ranges))
     by_time = {bar["time"]: bar for rows in pages for bar in parse_bars(rows, now_ms, tf)}
     bars = [by_time[key] for key in sorted(by_time)]
-    if not bars or bars[0]["time"] > start_ms // 1000 + SECONDS[tf] or bars[-1]["time"] + SECONDS[tf] <= now_ms // 1000:
-        raise MarketUnavailable("Nguồn chưa trả đủ ba tháng nến đến hiện tại.")
+    needs_full_window = (symbol, tf) in RESEARCH_MARKETS
+    if not bars or (needs_full_window and bars[0]["time"] > start_ms // 1000 + SECONDS[tf]) or bars[-1]["time"] + SECONDS[tf] <= now_ms // 1000:
+        raise MarketUnavailable("Nguồn chưa trả đủ nến đến hiện tại.")
     if any(b["time"] - a["time"] != SECONDS[tf] for a, b in zip(bars, bars[1:])):
         raise MarketUnavailable("Phát hiện khoảng trống trong dữ liệu nến. Hãy thử tải lại.")
     return bars
@@ -299,6 +313,10 @@ def live_bars(tf, symbol="BTCUSDT"):
     now_ms = exchange_time()
     start_ms = window_start(now_ms,tf)
     key = (symbol, tf)
+    # One page on demand for reference-only markets, including new listings.
+    if key not in RESEARCH_MARKETS and tf in PATTERN_TIMEFRAMES:
+        step = SECONDS[tf] * 1000
+        start_ms = (now_ms // step - 999) * step
     with LIVE_LOCKS[key]:
         entry = LIVE_CACHE.get(key)
         if not entry:
@@ -851,6 +869,29 @@ def run_pipeline(tf, symbol):
         PIPELINE_STOP.wait(3)
 
 
+def live_choice(symbol):
+    """Read other frames once per candle. Allow partial upstream availability."""
+    now_ms = exchange_time()
+    frames = {}
+    for tf in PATTERN_TIMEFRAMES:
+        key = symbol, tf
+        step = SECONDS[tf] * 1000
+        entry = LIVE_CACHE.get(key)
+        if entry and entry['bucket'] == now_ms // step:
+            # Retained candles can still carry the old in-progress flag.
+            bars = [{**b, 'closed': (b['time'] * 1000 + step <= now_ms)} for b in entry['bars']]
+        else:
+            try:
+                bars, _, _ = live_bars(tf, symbol)
+            except MarketUnavailable:
+                continue
+        signals = []
+        if key in RESEARCH_MARKETS and pipeline_status(tf, now_ms, symbol)['status'] in ('live','no_qualified_patterns'):
+            signals = _base_live_signals(tf, bars, symbol)
+        frames[tf] = bars, signals, now_ms
+    return intraday.choose(symbol, frames)
+
+
 def live_market(tf, params, symbol="BTCUSDT"):
     asset = asset_metadata(symbol)
     bars, now_ms, start_ms = live_bars(tf, symbol)
@@ -891,10 +932,17 @@ class Handler(SimpleHTTPRequestHandler):
             tf = params.get("tf", ["1h"])[0]
             symbol = params.get("symbol", ["BTCUSDT"])[0].upper()
             try:
-                if tf not in SECONDS:
-                    raise ValueError("Chỉ hỗ trợ 15m, 1h, 4h và 1d.")
                 if symbol not in ASSETS:
                     raise ValueError("Coin chưa đăng ký trong assets.json.")
+                if route.path == "/api/coverage":
+                    return self.json_response(intraday.summary(symbol, live_choice(symbol)))
+                choice = None
+                if route.path in ("/api/market", "/api/patterns") and tf in (*PATTERN_TIMEFRAMES, "auto"):
+                    choice = live_choice(symbol)
+                    if tf == "auto":
+                        tf = (choice or {}).get("tf", "1h")
+                if tf not in SECONDS:
+                    raise ValueError("Chỉ hỗ trợ 15m, 1h, 4h và 1d.")
                 if tf not in ASSET_FRAMES[symbol]:
                     raise ValueError("Tất cả coin hiện hỗ trợ 15m, 1h, 4h và 1D; 1W đã được bỏ khỏi pipeline.")
                 if route.path == "/api/assets":
@@ -902,7 +950,7 @@ class Handler(SimpleHTTPRequestHandler):
                 elif route.path == "/api/horizon":
                     data = HORIZON_SERVICE.report
                 elif route.path == "/api/market":
-                    data = live_market(tf, params, symbol)
+                    data = intraday.present(live_market(tf, params, symbol), choice)
                 elif route.path == "/api/tick":
                     data = live_tick(tf, symbol)
                 elif route.path == "/api/patterns":
@@ -912,6 +960,7 @@ class Handler(SimpleHTTPRequestHandler):
                             include_paths=view in {"v34", "v38", "v39", "v40"}, adaptive=view == "v38",
                             v41=view == "v40"), "server_time": now_ms, "source": "Binance Spot",
                             "pipeline": pipeline_status(tf, now_ms, symbol)}
+                    data = intraday.present(data, choice)
                 elif route.path == "/api/archive":
                     if symbol != "BTCUSDT" or tf not in ("15m","1h","4h"):
                         raise ValueError("Kho CSV cũ chỉ có BTC; NEAR dùng nguồn trực tiếp.")
@@ -976,9 +1025,8 @@ if __name__ == "__main__":
     seed_market_cache()
     print(f"GFI Intelligence local demo: {address}", flush=True)
     print("Binance Spot live prices; background closed-candle pipelines scan two calendar months.", flush=True)
-    for symbol in ASSETS:
-        for tf in PATTERN_TIMEFRAMES:
-            threading.Thread(target=run_pipeline, args=(tf, symbol), daemon=True, name=f"patterns-{symbol}-{tf}").start()
+    for symbol, tf in sorted(RESEARCH_MARKETS):
+        threading.Thread(target=run_pipeline, args=(tf, symbol), daemon=True, name=f"patterns-{symbol}-{tf}").start()
     print("Ready. Press Ctrl+C to stop.", flush=True)
     if args.open:
         threading.Timer(0.5, lambda: webbrowser.open(address)).start()

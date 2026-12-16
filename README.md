@@ -1,14 +1,44 @@
-# GFI-Similar-Pattern — bàn giao tích hợp
+# GFI Similar Pattern · Top 30
+
+Chọn một coin để mở khung có pattern được ưu tiên trong **15m, 1h, 4h**. Gạch vàng cho biết khung đã chọn. Nếu bạn đang xem khung khác, bấm nút **Pattern ↗** để chuyển tới mẫu. Khung 1D chỉ hiển thị giá.
+
+## Chạy bản Top 30
+
+```sh
+python -m pip install -r requirements-lock.txt
+python tools/audit_coverage.py --check
+python demo_server.py --liquid --port 8767 --open
+```
+
+Trên Windows, sau khi cài thư viện, có thể mở **START_TOP30.cmd**. Thử [BTC tự chọn khung](http://127.0.0.1:8767/?symbol=BTCUSDT) hoặc [ETH tự chọn khung](http://127.0.0.1:8767/?symbol=ETHUSDT). Để xem giá trực tiếp, chạy `python server.py --port 8765 --open`. Danh sách coin cố định theo lần chọn, dữ liệu nến live cập nhật theo từng khung.
+
+## Kết quả quét lúc 12 giờ 04 ngày 16/12/2026, giờ Việt Nam
+
+**30/30 coin có mẫu tham khảo đang mở.** BTC khớp Pennant Bearish trên 4h với điểm hình dạng 96,135%. Bảng đếm một lựa chọn cho mỗi coin. Kết quả có thể đổi sau mỗi nến đóng.
+
+| Khung được chọn | Số coin |
+|---|---:|
+| 15m | 11 |
+| 1h | 6 |
+| 4h | 13 |
+
+[Kết quả từng coin](demo-data/liquid/coverage.json) · [Khối lượng và thời điểm xếp hạng](demo-data/liquid/ranking.json) · [Cách chọn và tích hợp API](docs/INTEGRATION-VI.md)
+
+Chọn 30 cặp USDT đang giao dịch trên Binance Spot theo [khối lượng quy đổi 24 giờ](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints) giảm dần, loại stablecoin, sản phẩm gắn với cổ phiếu, quỹ và vàng. File xếp hạng lưu danh sách loại trừ tại lần lấy dữ liệu. Mỗi coin có tối đa 1.000 nến đóng mỗi khung intraday và tối đa 100 nến ngày trong `demo-data/liquid/`.
+
+**Giới hạn kiểm định.** Lệnh `--liquid` dùng cùng đợt lấy dữ liệu cho cả 30 coin và chỉ kiểm tra nhận diện hình dạng. Cả 30 mẫu đều là `reference_only`, không phát lệnh, cảnh báo hay dự báo. Số liệu này không đo tỷ lệ thắng hoặc số cấu hình đạt OOS. Chưa chạy lại kiểm định OOS cho 27 coin mới. Service live giữ baseline BTC và registry NEAR/SOL. Các mẫu đã kiểm định và đường dự báo cũ vẫn có trong bộ V41 bên dưới.
+
+## Bộ V41 gốc và chế độ tương thích
 
 Source, model, dữ liệu đã quét và giao diện tham chiếu để tích hợp Similar Pattern vào web tổng. **V41 mặc định chỉ vẽ hai mũi tên kịch bản tăng/giảm** trên biểu đồ nến thật; không hiển thị nến dự báo mờ hay nút CANDLE. Độ đậm của hướng chính tăng liên tục theo accuracy của cấu hình. Bản này ghép từ gói V2 đã chuẩn hóa hash model và source giao diện V41 local.
 
-## Bắt đầu trong 3 bước
+### Xem lại dữ liệu V41 trong 3 bước
 
 1. Giải nén toàn bộ ZIP, mở terminal **ngay trong thư mục chứa file này**.
 2. Chạy `python tools/preflight.py` và `python tools/verify_bundle.py` để kiểm tra file và SHA256.
 3. Cài `python -m pip install -r requirements-lock.txt`, rồi xem demo offline: `python demo_server.py --port 8767`, mở `http://127.0.0.1:8767/?v=41&symbol=BTCUSDT&tf=1h`.
 
-Demo offline dùng dữ liệu đã quét, **không phải giá realtime**. Đổi `symbol` thành `NEARUSDT` hoặc `SOLUSDT`, `tf` thành `15m`, `1h`, `4h`. Khung `1d` có giá nhưng chưa bật pattern search. Nút tìm coin trên UI cũng đổi coin được.
+Khi bỏ `--liquid`, demo dùng snapshot V41 gốc cho BTC/NEAR/SOL và bộ Top 30 cho 27 mã còn lại. Mốc thời gian của hai bộ khác nhau. Muốn so sánh 30 mã cùng lúc, hãy dùng `--liquid`. Dữ liệu demo luôn là ảnh chụp lịch sử.
 
 ## Chạy service realtime tham chiếu
 

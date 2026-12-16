@@ -677,6 +677,7 @@
         up_representative:up.source,down_representative:down.source,
       }} : signal;
       super.show(displaySignal,step);
+      if (!this.summary) return;
       this.summary.entrySigma=preEntrySigma(this.marketView.getBars?.(),signal.available_at);
       this.arrows.set(this.summary,signal);
       this.visibility(this.lineVisible,this.candleVisible,this.longVisible,this.shortVisible);

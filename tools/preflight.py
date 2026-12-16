@@ -41,6 +41,9 @@ REQUIRED = (
     'docs/ACCEPTANCE.md', 'docs/PACKAGE-AUDIT-VI.md', 'docs/V41-DISPLAY-VI.md',
     'tools/test_arrow_forecast.cjs', 'tools/test_occurrence_v40.py',
     'tests/test_v41_contract.py',
+    'intraday.py', 'tools/audit_coverage.py', 'tests/test_intraday.py',
+    'demo-data/liquid/ranking.json', 'demo-data/liquid/coverage.json',
+    'START_TOP30.cmd',
 )
 
 def digest(path):
@@ -49,6 +52,8 @@ def digest(path):
 
 def required_paths():
     paths = list(REQUIRED)
+    ranking = json.loads((ROOT / 'demo-data/liquid/ranking.json').read_text(encoding='utf-8'))
+    paths += [f"demo-data/liquid/{m['symbol']}.json.gz" for m in ranking['markets']]
     paths += ['engine/' + name + '.py' for name in (
         'similar_engine', 'pipeline', 'research_model', 'expanding_pipeline',
         'validated_pipeline', 'pattern_catalog', 'chart_library', 'curve_search',
@@ -110,6 +115,9 @@ def audit(root, runtime=False):
     assert manifest['model_hash'] == registry['model_hash']
     assets = json.loads((root / 'assets.json').read_text(encoding='utf-8'))['assets']
     assert all(symbol in assets for symbol in SYMBOLS)
+    ranked = json.loads((root/'demo-data/liquid/ranking.json').read_text(encoding='utf-8'))['markets']
+    assert len(ranked) == len({m['symbol'] for m in ranked}) == 30
+    assert all(m['symbol'] in assets for m in ranked)
 
     patterns = path_rows = 0
     for symbol in SYMBOLS:
@@ -154,7 +162,7 @@ def audit(root, runtime=False):
 
     summary = {'manifest_files': len(checksums), 'required_paths': len(required_paths()),
                'python_files_parsed': len(python_files), 'declared_dependencies': sorted(third_party),
-               'static_assets_checked': static_refs, 'snapshots': 12, 'history_files': 12,
+               'static_assets_checked': static_refs, 'snapshots': 12, 'liquid_symbols': len(ranked), 'history_files': 12,
                'forecast_libraries': 9, 'forecast_library_rows': path_rows,
                'patterns_with_two_ten_candle_branches': patterns,
                'legacy_btc_csv_files': 6, 'missing_files': []}
